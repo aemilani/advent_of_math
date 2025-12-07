@@ -16,4 +16,4 @@ def squares() -> List[int]:
 if __name__ == '__main__':
     list_squares = squares()
     print(f'List of several initial cases: {list_squares}')
-    print(f'Challenger solution: {list_squares[0]}')
+    print(f'Mastermind solution: {list_squares[0]}')

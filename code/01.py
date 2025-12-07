@@ -6,7 +6,7 @@ def challenger() -> List[int]:
     Search for step-numbers defined as concatenation of:
       a, a+step, a+2*step, ... (at least 3 terms),
     where each term is an integer (might be multi-digit).
-    Returns the k smallest concatenated integers divisible by 5.
+    Returns the 5 smallest concatenated integers divisible by 5.
 
     The search bounds (max_a, max_step, max_terms, max_total_digits)
     are chosen large enough to find the smallest few solutions quickly.
@@ -39,7 +39,7 @@ def mastermind() -> List[int]:
     Search for step-numbers defined as concatenation of:
       a, a+step, a+2*step, ... (at least 3 terms),
     where each term is an integer (might be multi-digit).
-    Returns the k smallest concatenated integers divisible by 5.
+    Returns the 5 smallest concatenated integers divisible by 11.
 
     The search bounds (max_a, max_step, max_terms, max_total_digits)
     are chosen large enough to find the smallest few solutions quickly.
