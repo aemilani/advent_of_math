@@ -31,6 +31,7 @@ def mastermind():
                 res.append(int(n))
     return res
 
+
 if __name__ == '__main__':
     print(f'Challenger solution: {challenger()}')
     mastermind_solution = mastermind()
