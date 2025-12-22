@@ -15,8 +15,7 @@ def challenger() -> int:
     queue = deque(digits)
     results = []
     while queue:
-        elem = int(queue[0])
-        queue.popleft()
+        elem = int(queue.popleft())
         divs = single_digit_divisors(elem)
         divs = set([str(d) for d in divs]) - set([e for e in str(elem)])
         if len(divs) == 0:
