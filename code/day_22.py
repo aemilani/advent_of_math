@@ -11,22 +11,6 @@ def single_digit_divisors(n):
     return sorted(divs)
 
 
-def challenger() -> int:
-    queue = deque(['5'])
-    results = []
-    while queue:
-        elem = int(queue.popleft())
-        if all(n in str(elem) for n in ['1', '3', '5', '7', '9']):
-            results.append(elem)
-            continue
-        divs = single_digit_divisors(elem)
-        if len(divs) == 0 or len(str(elem)) >= 10:
-            continue
-        for d in divs:
-            queue.append(str(elem) + str(d))
-    return min(results)
-
-
 def is_self_dividing_from_left(n: int) -> bool:
     s = str(n)
     for i in range(1, len(s)):
@@ -53,6 +37,22 @@ def sequences_with_full_coverage(elements, n):
     for seq in product(elements, repeat=n):
         if set(seq) == set(elements):
             yield seq
+
+
+def challenger() -> int:
+    queue = deque(['5'])
+    results = []
+    while queue:
+        elem = int(queue.popleft())
+        if all(n in str(elem) for n in ['1', '3', '5', '7', '9']):
+            results.append(elem)
+            continue
+        divs = single_digit_divisors(elem)
+        if len(divs) == 0 or len(str(elem)) >= 10:
+            continue
+        for d in divs:
+            queue.append(str(elem) + str(d))
+    return min(results)
 
 
 def mastermind() -> int:
