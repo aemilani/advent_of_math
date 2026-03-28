@@ -17,8 +17,7 @@ def mastermind():
         for b in range(10):
             n = str(a) + str(b)
             n_new = n
-            while len(set([f'{n_new[i]}{n_new[i+1]}' for i in range(len(n_new) - 1)])) == len(
-                    [f'{n_new[i]}{n_new[i+1]}' for i in range(len(n_new) - 1)]):
+            while n_new[-2:] not in n_new[:-2]:
                 n = n_new
                 x, y = int(n[-2]), int(n[-1])
                 n_new = n + str(x + y)

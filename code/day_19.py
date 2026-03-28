@@ -11,12 +11,9 @@ def mastermind() -> int:
     n_jumps = n_stones - 1
     jumps = range(1, n_jumps + 1)
 
-    res = []
-    for j in permutations(jumps, n_jumps):
+    for j in permutations(jumps):
         if set(np.cumsum(j) % n_stones) == set(range(1, n_stones)):
-            res.append(int(''.join([str(ji) for ji in j])))
-
-    return min(res)
+            return int(''.join([str(ji) for ji in j]))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,1388 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{pgfplots}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usetikzlibrary{fillbetween}
+
+\pgfplotsset{compat=1.18}
+
+\newenvironment{solution}
+  {\renewcommand\qedsymbol{$\blacksquare$}\begin{proof}[Solution]}
+  {\end{proof}}
+
+\setlength{\parindent}{0pt}
+
+\title{Advent of Math 2025 - Solutions}
+\author{Ali E. Milani}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Solutions}
+\begin{itemize}
+    \item Challenger: RATIONAL \quad THINKING \quad LEADSTO$\mathbb{Q}$
+    \item Mastermind: WELOVETO \quad PLAYM$\mathbb{Q}$TH \quad FROM$\mathbb{Z}$TO$\mathbb{C}$
+\end{itemize}
+
+
+\section{Day 1}
+A ‘step number’ is a number consisting of at least 3 strictly increasing numbers with a fixed 'step size'. For example, $357$ is a step number with $3$ steps and step size $2$, and $591317$ is a step number with $4$ steps and step size $4$ $(5|9|13|17)$.
+
+\subsection{Challenger}
+Determine the five smallest step numbers that are divisible by $5$. What's the largest among them?
+
+\begin{solution} Using the search algorithm in the Python code:
+    \[
+    135, 345, 1815, 2345, \boxed{2610} \Rightarrow \bf{ \underline{letter: R}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Determine the five smallest step numbers that are divisible by 11. What's the largest among them?
+
+\begin{solution} Using the search algorithm in the Python code:
+    \[
+    1815, 8910, 11121, 12243, \boxed{13365} \Rightarrow \bf{ \underline{letter: W}}
+    \]
+\end{solution}
+
+
+\section{Day 2}
+A square has an area of $120$. We define both diagonals as the (equally scaled) x-axis and y-axis of a coordinate system with the center of the square as the origin. The pairs $\{x, y\}$ for which $x^3 - y^3 > 0$ are colored red. The other pairs are colored white.
+
+\subsection{Challenger}
+Calculate the area of the red-colored part. Round your answer to the nearest whole number.
+
+\begin{solution} The red part area ($S$) is below this line:
+    \[
+    x^3 - y^3 > 0 \Rightarrow x > y
+    \Rightarrow S = 60 \Rightarrow \bf{ \underline{letter: A}}
+    \]
+\end{solution}
+
+
+\subsection{Mastermind}
+Same question, however, now for all pairs ${x, y}$ for which $\frac{(x^2 + 2xy - 3y^2)}{(x^2 - 2xy - 3y^2)} > 0$ are colored red. Round your answer to the nearest whole number.
+
+\begin{solution}
+    \[
+    \frac{(x^2 + 2xy - 3y^2)}{(x^2 - 2xy - 3y^2)} > 0 \Rightarrow \frac{(x + 3y)(x - y)}{(x - 3y)(x + y)} > 0 \]
+    \emph{The corresponding regions are shown in Figure \ref{fig:day2} for a square with an area of $8$. For a square with an area of 120:}
+    \[
+    S = 90 \Rightarrow \bf{ \underline{letter: E}}
+    \]
+    
+\end{solution}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={$x$},
+    ylabel={$y$},
+    grid=both,
+    axis lines=middle,
+    axis line style={->},
+    xmin=-2.5, xmax=2.5,
+    ymin=-2.5, ymax=2.5,
+    axis equal,
+]
+
+\addplot[fill=red, fill opacity=0.2, draw=none]
+coordinates {(0, 0) (2,2) (0,2)} \closedcycle;
+
+\addplot[fill=red, fill opacity=0.2, draw=none]
+coordinates {(0, 0) (-2,2) (0,2)} \closedcycle;
+
+\addplot[fill=red, fill opacity=0.2, draw=none]
+coordinates {(0, 0) (2,-2) (0,-2)} \closedcycle;
+
+\addplot[fill=red, fill opacity=0.2, draw=none]
+coordinates {(0, 0) (-2,-2) (0,-2)} \closedcycle;
+
+\addplot[fill=red, fill opacity=0.2, draw=none]
+coordinates {(-2,-2/3) (2,2/3) (2,-2/3) (-2,2/3)} \closedcycle;
+
+\addplot[domain=-2:2, samples=2] {x};
+\addplot[domain=-2:2, samples=2] {-x};
+\addplot[domain=-2:2, samples=2] {x/3};
+\addplot[domain=-2:2, samples=2] {-x/3};
+\addplot[thick, domain=0:2, samples=2] {2-x};
+\addplot[thick, domain=0:2, samples=2] {-2+x};
+\addplot[thick, domain=-2:0, samples=2] {2+x};
+\addplot[thick, domain=-2:0, samples=2] {-2-x};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Day 2 - Mastermind}
+\label{fig:day2}
+\end{figure}
+
+
+\section{Day 3}
+We define triangle $ABC$ with area $30$. We use point reflection to create $A'$ by reflecting $A$ over $B$. Similarly, we reflect point $B$ over $C$, giving us $B'$. Finally, we reflect point $C$ over $A$, giving us $C'$.
+
+\subsection{Challenger}
+Calculate the area of triangle $A'B'C'$. Round your answer to the nearest whole number. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{day_3_1.png}
+    \caption{Day 3 - Challenger}
+    \label{fig:day3_1}
+\end{figure}
+
+\begin{solution} The areas of all triangle sections in Figure \ref{fig:day3_1} are equal.
+    \[
+    S_{A'B'C'} = 7.S_{ABC} = 210 \Rightarrow \bf{ \underline{letter: T}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+We now also reflect $A$ over $C$ ($A''$), $B$ over $A$ ($B''$), and $C$ over $B$ ($C''$). Calculate the area of the star formed by the partially overlapping triangles $A'B'C'$ and $A''B''C''$. Round your answer to the nearest whole number. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{day_3_2.png}
+    \caption{Day 3 - Mastermind}
+    \label{fig:day3_2}
+\end{figure}
+
+\begin{solution} From Figure \ref{fig:day3_2}:
+    \[
+    S_{B'A''A'C''C'B''} = 4S_{ABC} + 3(3S_{ABC}) = 13S_{ABC}
+    \]
+    \[
+    S_{DC'C''} = \frac{4}{5}S_{ABC}
+    \]
+    \[
+    S_{B'A''H} = \frac{1}{2}S_{ABC}
+    \]
+    \[
+    S_{\mathrm{star}}=13S_{ABC} - 3(\frac{4}{5}S_{ABC}) - 3(\frac{1}{2}S_{ABC}) = 9.1S_{ABC} = 273 \Rightarrow \bf{ \underline{letter: L}}
+    \]
+\end{solution}
+
+
+\section{Day 4}
+There are numbers that are equal to the square of the sum of their digits. The two smallest are $0$ and $1$. For $287$, this is almost the case, namely: $(2 + 8 + 7)^2 = 289$.
+
+\subsection{Challenger}
+What is the next number with this special property?
+
+\begin{solution} The only one-digit numbers with this property are $0$ and $1$. The only two-digit number with this property is $81$. $\Rightarrow \bf{ \underline{letter: I}}$
+\end{solution}
+
+
+\subsection{Mastermind}
+What is the largest number with this property? Answer $999999999999$ ($12$x$9$) if there are infinitely many.
+
+\begin{solution} Take a number $m$ and the sum of its digits $S$. For a $k$-digit number, $min(m) = 10^{k-1}$ and $max(S^2)=81k^2$. Figure \ref{fig:day4_2} shows the plots of these two functions for $k=0, 1, \ldots, 5$. Therefore, the number of digits must be four or fewer. A brute-force search of numbers from $0$ to $9999$ reveals that only $0$, $1$, and $81$ have this property. Therefore, the largest number with this property is $81$. $\Rightarrow \bf{ \underline{letter: O}}$
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_4_2.png}
+    \caption{Day 4 - Mastermind}
+    \label{fig:day4_2}
+\end{figure}
+
+
+\section{Day 5}
+Anne and her friend are walking on the beach. At least, her friend is walking. Anne runs ahead at 3 times his speed. When she reaches the endpoint, $4$ kilometers north of the starting point, she turns around and runs back at the same speed. When she meets her friend, she turns around again. And this goes on endlessly.
+
+They also have a dog with them. And it is unbelievable, but the dog runs twice as fast as Anne, endlessly back and forth between Anne and her friend. Eventually, all three arrive together at the endpoint.
+
+\subsection{Challenger}
+What is the sum of all distances the dog has run northward? Give your answer in meters, rounded to the nearest meter.
+
+\begin{solution} Total distance: $D=4km$, Friend's speed: $v$ $\Rightarrow$ Total time: $T=\frac{D}{v}$
+    \[
+    d_{dog,total}=Speed_{dog}T=6v\frac{D}{v}=6D=d_{north} + d_{south}
+    \]
+    \[
+    \begin{cases}
+        d_{north} + d_{south} = 6D \\
+        d_{north} - d_{south} = D \\
+    \end{cases}
+    \Rightarrow 
+    \begin{cases}
+        d_{north} = \frac{7}{2}D \\
+        d_{south} = \frac{5}{2}D \\
+    \end{cases}
+    \]
+    \[
+    \Rightarrow d_{north} = 14000m \Rightarrow \bf{ \underline{letter: O}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+How far from the endpoint is the dog when Anne is at the endpoint for the second time? Give your answer in meters, rounded to the nearest meter.
+
+\begin{solution} The geometric representation of the movements is shown in Figure \ref{fig:day5_2}. Since the dog bounces between Anne and her friend, it will be at $\frac{D}{2}$ when Anne and her friend meet there after her first bounce back from the end point. From $\frac{T}{2}$ to $\frac{2T}{3}$ when Anne reaches the end point for second time:
+    \[
+    d_{dog}=d_{north} + d_{south} = \frac{T}{6}.6v = Tv = D \xRightarrow{\frac{d_{north}}{d_{south}}=\frac{7}{5}}
+    \begin{cases}
+        d_{north} = \frac{7}{12}D \\
+        d_{south} = \frac{5}{12}D \\
+    \end{cases}
+    \]
+    \[
+    \Rightarrow displacement = \frac{D}{6} \Rightarrow d_{dog} = \frac{2D}{3} \Rightarrow D - d_{dog} = \frac{D}{3} \approx 1333m \Rightarrow \bf{ \underline{letter: V}}
+    \]
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_5_2.png}
+    \caption{Day 5 - Mastermind}
+    \label{fig:day5_2}
+\end{figure}
+
+
+\section{Day 6}
+Some numbers are both the square of an integer and the cube of an integer. In the obvious cases $0$ and $1$, it concerns the same integer. But there are also cases where numbers are the cube of a smaller integer and the square of a larger integer.
+
+\subsection{Challenger}
+Determine the next $3$ numbers for which this applies. What's the largest number among them?
+
+\begin{solution} The exponents in the prime factorization of the number must be divisible by both $2$ and $3$. The least common multiple of $2$ and $3$ is $6$, so such numbers must be perfect sixth powers ($n^6$). $0^6$ and $1^6$ are already mentioned. The next three are:
+    \[
+    2^6, 3^6, 4^6 \Rightarrow Largest = 4^6 = 4096 \Rightarrow \bf{ \underline{letter: N}}
+    \]    
+\end{solution}
+
+\subsection{Mastermind}
+From the above, it follows that the difference between two cubes can be a square. That is true for all these found numbers with $0$ as the other cube. But can the difference between two cubes also be a square if both cubes are greater than $0$? If you think it is not possible, answer $0$. If you think it is possible, give the smallest square that is the difference between two cubes.
+
+\begin{solution} We must find integers that satisfy $x^3 - y^3 = z^2$. A brute-force search among $x\in[2,100]$ and $x\in[1,100]$ reveals that the smallest square that is the difference between two cubes is $169$:
+    \[
+    8^3 - 7^3 = 13^2 = 169 \Rightarrow \bf{ \underline{letter: E}}
+    \]
+\end{solution}
+
+
+\section{Day 7}
+A number is self-dividing from the left if each digit is a divisor of the number formed by the digits to its left, e.g.: $513$ because $5$ is divisible by $1$, and $51$ is divisible by $3$. A number is self-dividing from the right if each digit is a divisor of the number formed by the digits that follow, e.g.: $7210$ because $0$ is divisible by $1$, $10$ is divisible by $2$, and $210$ is divisible by $7$.
+
+\subsection{Challenger}
+Determine the largest number that is self-dividing from the left, made up of unique digits.
+
+\begin{solution} Using the search algorithm in the Python code, the answer is $8469371 \Rightarrow \bf{ \underline{letter: A}}$
+\end{solution}
+
+\subsection{Mastermind}
+Determine the largest number that is self-dividing from the right, made up of unique digits.
+
+\begin{solution} Using the search algorithm in the Python code, the answer is $9876351240 \Rightarrow \bf{ \underline{letter: T}}$
+\end{solution}
+
+
+\section{Day 8}
+Two glasses are given: one in the shape of a cone and the other in the shape of a hemisphere. Both have the same height and the same radius at their top.
+
+\subsection{Challenger}
+We pour $15$ milliliters (ml) of syrup into the conical glass, which fills it to one-third of its height. How much water should we add to fill the glass completely? Express your answer in ml, rounded to the nearest whole number.
+
+\begin{solution} The syrup forms a smaller cone inside the conical glass. These two cones are similar:
+    \[
+    \frac{V_{syrup}}{V_{total}} = (\frac{h_{syrup}}{h_{total}})^3 = \frac{1}{27} \Rightarrow V_{water} = 26V_{syrup} = 390 ml \Rightarrow \bf{ \underline{letter: L}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+We fill the hemispherical glass with syrup to one-third of its height. We then add water to fill the glass completely, creating a nice glass of lemonade. To make a lemonade in the conical glass that is equally sweet to the lemonade in the hemisphere, up to what height should the cone be filled with syrup before topping it off with water? Express your answer as a percentage of the glass’s height, rounded to the nearest whole number.
+
+\begin{solution} As seen in Figure \ref{fig:day8_2}, the area of a spherical cap can be calculated as follows. $S_{cs}$ is the area of the cross-sectional circle.
+    \[
+    r = \sqrt{R^2-(R-h)^2}=\sqrt{2Rh-h^2} \Rightarrow S_{cs}=\pi(2Rh-h^2)
+    \]
+    \[
+    V_{cap}(h) = \int_0^hS_{cs}dh = \int_0^h\pi(2Rh-h^2)dh = 2\pi R\int_0^hhdh - \pi\int_0^hh^2dh
+    \]
+    \[
+    = \pi Rh^2-\pi\frac{h^3}{3}=\pi(Rh^2-\frac{h^3}{3})
+    \]
+    \[
+    h=\frac{R}{3} \Rightarrow V_{cap}=\pi(\frac{R^3}{9}-\frac{R^3}{81})=\frac{8\pi R^3}{81}
+    \]
+    \[
+    \frac{V_{syrup}}{V_{total}}=\frac{8\pi R^3}{81}\frac{3}{2\pi R^3}=\frac{4}{27} \Rightarrow \frac{h_{syrup, cone}}{h_{total,cone}}=\sqrt[3]{\frac{4}{27}}\approx 53\% \Rightarrow \bf{ \underline{letter: O}}
+    \]
+    
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_8_2.png}
+    \caption{Day 8 - Mastermind}
+    \label{fig:day8_2}
+\end{figure}
+
+
+\section{Day 9}
+\subsection{Challenger}
+With a jigsaw with an infinitely thin blade, we saw a chessboard in two. The cut is a straight line. How many of the $8 \times 8 = 64$ squares are maximally cut in two? Note: if two adjacent squares are separated because the saw goes exactly over the shared edge, we still consider both squares whole.
+
+\begin{solution} Every time the line crosses a vertical grid line, it enters a new square to the right or left, and every time it crosses a horizontal grid line, it enters a new square above or below. The number of squares cut, then, can be calculated as follows:
+    \[
+    n_{cut} = 1 + cut_{v} + cut_{h}
+    \]
+where $cut_{v}$ and $cut_{h}$ are the number of vertical and horizontal grid lines crossed. To obtain the maximum number of cuts, the line must cross all $7$ horizontal and all $7$ vertical grid lines, as in Figure \ref{fig:day9_1}.
+    \[
+    \Rightarrow n_{cut}=15 \Rightarrow \bf{\underline{letter: T}}
+    \]
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_9_1.png}
+    \caption{Day 9 - Challenger}
+    \label{fig:day9_1}
+\end{figure}
+
+\subsection{Mastermind}
+We now saw a $3$-dimensional cubic chessboard consisting of $8 \times 8 \times 8 = 512$ cubes with the same jigsaw in two, where the cutting plane is flat. How many of the 512 cubes are maximally cut in two?
+
+\begin{solution} We must find a cube cross-section that crosses the maximum number of smaller cubes. Therefore, the area of the cross-section must be maximized. This is obtained by a plane perpendicular to a main diagonal of the cube and crossing its midpoint, as shown in Figure \ref{fig:day9_2}.
+    \[
+    \Rightarrow n_{cut} = 145 \Rightarrow \bf{\underline{letter: P}}
+    \]
+    
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_9_2.png}
+    \caption{Day 9 - Mastermind}
+    \label{fig:day9_2}
+\end{figure}
+
+
+\section{Day 10}
+\subsection{Challenger}
+We define rectangle $ABCD$ with diagonals $AC$ and $BD$. $|AM|$, $|AB|$, and $|AD|$ are integers. Give the area of the smallest rectangle that meets these conditions. Attention: the figure is not drawn to scale.
+
+\begin{solution} According to Figure \ref{fig:day10_1}, $a$, $b$, and $2c$ form a Pythagorean triple where the hypotenuse ($2c$) is an even integer. The Pythagorean triple where the hypotenuse is even and $ab$ is minimized is $(6, 8, 10)$.
+    \[
+    S_{\triangle ABCD}=ab=48 \Rightarrow \bf{\underline{letter: H}}
+    \]
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_10_1.png}
+    \caption{Day 10 - Challenger}
+    \label{fig:day10_1}
+\end{figure}
+
+\subsection{Mastermind}
+We define rectangle $ABCD$. Somewhere on $AB$ lies point $E$. Somewhere on $DE$ lies point $F$ such that angle $DFC = 90$ degrees. The triangles $AED$, $CDF$, $CEF$, and $BCE$ all only have integer sides. Give the area of the smallest rectangle that meets these conditions. Attention: the figure is not drawn to scale.
+
+\begin{solution} According to Figure \ref{fig:day10_2}, the following Pythagorean triple relationships must hold:
+    \[
+    \begin{cases}
+        (a, b, d+e) \\
+        (a, c, g) \\
+        (e, f, b+c) \\
+        (d, f, g) \\
+    \end{cases}
+    \]
+    The smallest acceptable case is:
+    \[
+    a=24, b=7, c=18, d=18, e=7, f=24, g=30
+    \]
+    \[
+    \Rightarrow S_{\triangle ABCD}=a(b+c)=600 \Rightarrow \bf{\underline{letter: L}}
+    \]
+\end{solution}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_10_2.png}
+    \caption{Day 10 - Mastermind}
+    \label{fig:day10_2}
+\end{figure}
+
+
+\section{Day 11}
+A palindromic number is an integer that reads the same forwards and backwards. Examples are $737$ and $5665$.
+
+\subsection{Challenger}
+We consider all palindromic numbers with $2026$ digits. What percentage of these numbers is divisible by $11$? Round your answer to a whole percentage between $0$ and $100$.
+
+\begin{solution} For any $k$-digit number $n=\sum_{i=0}^{k-1} d_i10^i$:
+    \[
+    n \equiv 0\,(mod\,11) \Longleftrightarrow S=\sum_{i=0}^{k-1} (-1)^id_i \equiv 0 \,(mod\,11)
+    \]
+Since $n$ is palindromic:
+    \[
+    \Rightarrow d_i = d_{k-1-i} \quad \text{\textcircled{1}}
+    \]
+Since $k=2026$ is even:
+    \[
+    \begin{cases}
+        \text{if} \,\,\, i \equiv 0 \,(mod\,2) \Rightarrow k-1-i \equiv 1 \,(mod\,2) \\
+        \text{if} \,\,\, i \equiv 1 \,(mod\,2) \Rightarrow k-1-i \equiv 0 \,(mod\,2) \\
+    \end{cases}
+    \Rightarrow (-1)^i = - (-1) ^{k-1-i} \quad \text{\textcircled{2}}
+    \]
+    \[
+    \text{\textcircled{1}}, \text{\textcircled{2}} \Rightarrow S=\sum_{i=0}^{k-1} (-1)^id_i=0 \Rightarrow n \equiv 0\,(mod\,11)
+    \]
+    $\Rightarrow$ All palindromic numbers with even number of digits are divisible by 11. $\Rightarrow 100\% \Rightarrow \bf{\underline{letter: I}}$
+\end{solution}
+
+\subsection{Mastermind}
+We consider all palindromic numbers with $2025$ digits. What percentage of these numbers is divisible by $11$? Round your answer to a whole number between $0$ and $100$.
+
+\begin{solution} For any $k$-digit number $n=\sum_{i=0}^{k-1} d_i10^i$:
+    \[
+    n \equiv 0\,(mod\,11) \Longleftrightarrow S=\sum_{i=0}^{k-1} (-1)^id_i \equiv 0 \,(mod\,11)
+    \]
+Since $n$ is palindromic:
+    \[
+    \Rightarrow d_i = d_{k-1-i} \quad \text{\textcircled{1}}
+    \]
+Since $k=2025$ is odd:
+    \[
+    \begin{cases}
+        \text{if} \,\,\, i \equiv 0 \,(mod\,2) \Rightarrow k-1-i \equiv 0 \,(mod\,2) \\
+        \text{if} \,\,\, i \equiv 1 \,(mod\,2) \Rightarrow k-1-i \equiv 1 \,(mod\,2) \\
+    \end{cases}
+    \Rightarrow (-1)^i = (-1) ^{k-1-i} \quad \text{\textcircled{2}}
+    \]
+    \[
+     k=2m+1=2025 \quad \text{\textcircled{3}}
+    \]
+    \[
+    \text{\textcircled{1}}, \text{\textcircled{2}}, \text{\textcircled{3}} \Rightarrow S=\sum_{i=0}^{2024} (-1)^id_i=2\sum_{i=0}^{1011} (-1)^id_i + d_{1012} = 2P + d_{1012}
+    \]
+    We can model $(-1)^id_i$ as a discrete uniform random variable:
+    \[
+    (-1)^id_i \sim \mathcal{U}(-9,9) \Rightarrow P \sim \mathcal{N}(\mu=0, \sigma=91.4)
+    \]
+    \[
+    S\approx2P \Rightarrow S\sim\mathcal{N}(\mu=0, \sigma=182.8)
+    \]
+    We wrap $S$ around a modulus of $11$:
+    \[
+    \sigma=182.8 \gg 11 \Rightarrow (S\,mod\,11) \sim \mathcal{U}(0,10)
+    \]
+    $\Rightarrow \frac{1}{11}$ are divisible by $11 \Rightarrow \approx 9\% \Rightarrow \bf{\underline{letter: A}}$
+\end{solution}
+
+
+\section{Day 12}
+Given a large ellipse containing $7$ similar ellipses that, without overlapping, touch each other and/or the outer ellipse. The area of the small ellipse located at the center is $15$. Attention: the figure is not drawn to scale.
+
+\subsection{Challenger}
+Calculate the area of the largest ellipse. Answer $0$ if the area depends on the exact shape of the ellipses. Round your answer to the nearest whole number
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_12_1.png}
+    \caption{Day 12 - Ellipses}
+    \label{fig:day12_1}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_12_2.png}
+    \caption{Day 12 - Circles}
+    \label{fig:day12_2}
+\end{figure}
+
+\begin{solution} Since Ellipses are affine-invariant, if we compress the y-axis until the ellipses in Figure \ref{fig:day12_1} are transformed into circles in Figure \ref{fig:day12_2}, the tangencies and the area ratios are preserved. Working in the circles space:
+    \[
+    S_{small\,circle} = \pi r^2 \Rightarrow S_{large\,circle} = \pi(3r)^2 = 9\pi r^2 \Rightarrow\frac{S_{large\,cirlcle}}{S_{small\,circle}}=9
+    \]
+    \[
+    \Rightarrow S_{large\,ellipse} = 135 \Rightarrow \bf{\underline{letter: N}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+The top two ellipses touch the outer ellipse at points $A$ and $B$, respectively. The bottom two ellipses touch the outer ellipse at points $C$ and $D$, respectively. Calculate the area of quadrilateral $ABCD$. Answer $0$ if the area depends on the exact shape of the ellipses. Round your answer to the nearest whole number.
+
+\begin{solution} The ratio of the area of the quadrilateral $ABCD$ in the circles space with the compressed y-axes ($S_{ABCD}^c$) to the area of the small circles is equal to the ratio between the quadrilateral $ABCD$ in the original space ($S_{ABCD}^e$) to the area of the small ellipses.
+    \[
+    AB^c = 3r, \,\, BC^c = 3r\sqrt{3} \Rightarrow S_{ABCD}^c=9r^2\sqrt{3}
+    \]
+    \[
+    \Rightarrow \frac{S_{ABCD}^c}{S_{small\,circle}}=\frac{9\sqrt{3}}{\pi} \Rightarrow S_{ABCD}^e\approx74 \Rightarrow \bf{\underline{letter: Y}}
+    \]
+\end{solution}
+
+
+\section{Day 13}
+Imagine that you have an infinite row of stones and that you have a group of frogs.
+
+Frogs always jump forward an increasing number of stones, starting with $1$, and then turn around, continuing the increasing pattern. For example: $1$ stone forward, $2$ stones forward, $3$ stones forward, $4$ stones backward, $5$ stones backward.
+
+For this problem, we only consider the frogs that return exactly on their starting stone.
+
+The first frog that returns exactly on the starting stone is the one that jumped $1+2$ stones forward and then $3$ stones backward. Several frogs after that jump past the starting stone.
+
+\subsection{Challenger}
+On which stone did the next frog (i.e., after the one that turned around at stone $3$) that returns exactly to the starting stone turn around?
+
+\begin{solution} Take $n$ as the number of forward movements after which the frog returns, and $m$ as the step at which it returns to the starting stone.
+    \[
+    \sum_{i=1}^n i - \sum_{i=n+1}^mi=0 \Rightarrow \frac{n(n+1)}{2} - [\frac{m(m+1)}{2}-\frac{n(n+1)}{2}]=0
+    \]
+    \[
+    \Rightarrow n(n+1) - \frac{m(m+1)}{2} = 0 \Rightarrow 2n(n+1)=m(m+1) \Rightarrow 8n(n+1)=4m(m+1)
+    \]
+    \[
+    \Rightarrow8n^2 + 8n = 4m^2 + 4m \Rightarrow 2(4n^2 + 4n + 1) - 2 = (4m^2 + 4m + 1) - 1
+    \]
+    \[
+    \Rightarrow (2m+1)^2 - 2(2n+1)^2 = -1
+    \]
+    \[
+    X = 2m+1, \, Y=2n+1\, \Rightarrow X^2 - 2Y^2 = -1
+    \]
+This is a Diophantine equation called the negative Pell's equation. Since $m$ and $n$ must be integers, we are looking for integer solutions $(X, Y)$ where both $X$ and $Y$ are odd numbers. The solutions are generated by the powers of the fundamental unit. By inspection, the smallest positive solution is $X_0=1, Y_0=1$. Larger solutions are generated by multiplying the current solution $(X_k + Y_k\sqrt{2})$ by the fundamental solution of the related positive equation ($x^2 - 2y^2 = 1$), which is $(3 + 2\sqrt{2})$.
+    \[
+    (X_{k+1},Y_{k+1}\sqrt{2})=(X_k + Y_k\sqrt{2})(3 + 2\sqrt{2}) = 3X_k+3\sqrt{2}Y_k+2\sqrt{2}X_k+4Y_k
+    \]
+We separate the rational and irrational parts and map back to the original space:
+    \[
+    \begin{cases}
+        X_{k+1}=3X_k+4Y_k \\
+        Y_{k+1}=2X_k+3Y_k \\
+    \end{cases}
+    \Rightarrow
+    \begin{cases}
+        m_{k+1} = 3m_k + 4n_k + 3 \\
+        n_{k+1} = 2m_k + 3n_k + 2 \\
+    \end{cases}
+    \]
+    \[
+    (n_0, m_0) = (0,0) \Rightarrow (n_1, m_1) = (2,3) \Rightarrow (n_2, m_2) = (14,20)
+    \]
+    \[
+    \Rightarrow Turning\,\, stone= \frac{n_2(n_2+1)}{2}=105 \Rightarrow \bf{\underline{letter: K}}
+    \]
+
+\end{solution}
+
+\subsection{Mastermind}
+On which stone did the last frog that returns to the starting stone turn around? If infinite, answer $999999999999$ ($12$ nines).
+
+\begin{solution} There are infinite integer solutions to the Diophantine equation above, generated using the recurrence relation:
+    \[
+    \begin{cases}
+        m_{k+1} = 3m_k + 4n_k + 3 \\
+        n_{k+1} = 2m_k + 3n_k + 2 \\
+    \end{cases}
+    \]
+Therefore, the solution is $999999999999$. $\Rightarrow \bf{\underline{letter: M}}$
+\end{solution}
+
+
+\section{Day 14}
+A self-summing number starts with two arbitrary digits, after which each following digit is the sum of the previous two digits. For example: $78156112$, because: $7+8=15$; $1+5=6$; $5+6=11$; $1+1=2$.
+
+Note: This is not Fibonacci, because we are working with digits, not numbers. For this problem, we do: $78156112\ldots$. However, Fibonacci would be: $78152338\ldots$.
+
+\subsection{Challenger}
+Give the smallest self-summing number that contains $6$ different digits.
+
+\begin{solution} Using the search algorithm in the Python code, the solution is:
+    \[
+    268145 \Rightarrow \bf{\underline{letter: I}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+A self-summing number is non-repeating when the same pair of digits does not occur more than once. For example: $31459$ is non-repeating, however $3145914$ is repeating.
+
+How many non-repeating self-summing numbers exist in which all digits ($0$ through $9$) appear at least once?
+
+\begin{solution} The digit $0$ must either be the second arbitrary digit, or be generated later in form of $10$ as the sum of two previous digits. After the digit pair $10$, the number becomes trapped in the repeating loop $1123581347112\ldots$ which does not contain $6$ or $9$. Therefore, these two digits must come before $10$ is generated. This cannot happen. Therefore, $0$ must be the second arbitrary digit. This limits the search to the starting digit pairs of $20$ to $90$:
+
+\[
+\begin{cases}
+    2,0,2,2,4,6,10,1,1,\ldots \Rightarrow \text{no } 9\\
+    3,0,3,3,6,9,15,6,11,2,3,5,8,13,4,7 \Rightarrow \text{valid}\\
+    4,0,4,4,8,12,3,5,8,13,4,7,11,\ldots \Rightarrow \text{no } 9 \text{ or } 6\\
+    5,0,5,5,10,1,1,\ldots \Rightarrow \text{no } 9 \text{ or } 6\\
+    6,0,6,6,12,3,5,8,13,4,7,11,\ldots \Rightarrow \text{no } 9\\
+    7,0,7,7,\underline{14},5,9,\underline{\cancel{1}\cancel{4}} \Rightarrow \text{no } 2,3,6,8\\
+    8,0,8,8,16,7,13,4,7,11,\ldots \Rightarrow \text{no } 9\\
+    9,0,9,9,18,9,17,8,15,6,\underline{11},2,3,5,8,13,4,7,\underline{\cancel{11}} \Rightarrow \text{valid}\\
+\end{cases}
+\]
+
+Using the search algorithm in the Python code, this is corroborated, and the non-repeating self-summing numbers that have all digits $0$ through $9$ are:
+    \[
+    3033691561123581347,90991891781561123581347 \Rightarrow 2 \,\,cases \Rightarrow \bf{\underline{letter: Q}}
+    \]
+\end{solution}
+
+
+\section{Day 15}
+Given a triangle $ABC$. On AC are points $D$ and $E$ such that $|AD|=|DE|=|CE|$. On $BC$ are points $F$ and $G$ such that $|BF|=|FG|=|CG|$. The lines $AF$, $AG$, $BD$ and $BE$ divide $ABC$ into $5$ triangles and $4$ quadrangles. The area of triangle $ABC$ is $420$.
+
+\subsection{Challenger}
+Determine the area of the upper quadrangle that has point $C$ as one of its vertices. Round your answer to the nearest whole number. If the area is dependent on the shape of the triangle, submit $0$ as your answer. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_15_1.png}
+    \caption{Day 15 - Challenger}
+    \label{fig:day15_1}
+\end{figure}
+
+\begin{solution} According to Figure \ref{fig:day15_1}:
+    \[
+    \begin{cases}
+        \frac{CE}{CA}=\frac{1}{3} \\
+        \frac{CG}{CB}=\frac{1}{3} \\
+    \end{cases}
+    \Rightarrow \triangle CEG \sim \triangle CAB \Rightarrow 
+    \begin{cases}
+        CH = \frac{1}{3}CI \\
+        EG = \frac{1}{3}AB \\
+    \end{cases}
+    \Rightarrow S_{\triangle CEG} = \frac{1}{9}S_{\triangle CAB}
+    \]
+    \[
+    \begin{cases}
+        \angle EPG = \angle APB \\
+        \angle GEP = \angle ABP \\
+        \angle EGP = \angle BAP \\
+    \end{cases}
+    \Rightarrow \triangle PEG \sim \triangle PAB \xRightarrow{EG=\frac{1}{3}AB}
+    \begin{cases}
+        PJ = \frac{3}{4} HI \\
+        S_{\triangle PEG} = \frac{1}{9}S_{\triangle PAB} \\
+    \end{cases}
+    \]
+    \[
+    \begin{cases}
+        PJ = \frac{3}{4} HI \\
+        HI = \frac{2}{3} CI \\
+    \end{cases}
+    \Rightarrow PJ = \frac{1}{2}CI \Rightarrow S_{\triangle PAB} = \frac{1}{2}S_{\triangle CAB} \Rightarrow S_{\triangle PEG} = \frac{1}{18}S_{\triangle}CAB
+    \]
+    \[
+    \Rightarrow S_{CEPG} = \frac{1}{6}S_{\triangle CAB} = 70 \Rightarrow \bf{\underline{letter: N}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Determine the area of the central quadrangle. Round your answer to the nearest whole number. If the area is dependent on the shape of the triangle, submit $0$ as your answer. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_15_2.png}
+    \caption{Day 15 - Mastermind}
+    \label{fig:day15_2}
+\end{figure}
+
+\begin{solution} Let $h_P$ be the length of the altitude from any point $P$ inside $\triangle ABC$ to $AB$ in Figure \ref{fig:day15_2}. Using Menelaus' Theorem:
+    \[
+    \frac{CG}{GB}\cdot\frac{BK}{KE}\cdot\frac{EA}{AC}=1 \Rightarrow \frac{1}{2}\cdot\frac{BK}{KE}\cdot\frac{2}{3}=1 \Rightarrow \frac{BK}{KE}=3 \Rightarrow \frac{BK}{BE}=\frac{3}{4} \Rightarrow \frac{h_K}{h_C}=\frac{1}{2}
+    \]
+    \[
+    \frac{GF}{FB}\cdot\frac{BL}{LK}\cdot\frac{KA}{AG}=1 \Rightarrow 1\cdot\frac{BL}{LK}\cdot\frac{3}{4}=1 \Rightarrow \frac{BL}{LK}=\frac{4}{3} \Rightarrow \frac{BL}{BK}=\frac{4}{7} \Rightarrow \frac{h_L}{h_C}=\frac{2}{7}
+    \]
+    \[
+    \frac{ED}{DA}\cdot\frac{AN}{NK}\cdot\frac{KB}{BE}=1 \Rightarrow 1\cdot\frac{AN}{NK}\cdot\frac{3}{4}=1 \Rightarrow \frac{AN}{NK}=\frac{4}{3} \Rightarrow \frac{AN}{AK}=\frac{4}{7} \Rightarrow \frac{h_N}{h_C}=\frac{2}{7}
+    \]
+    \[
+    \frac{KL}{LB}\cdot\frac{BM}{MN}\cdot\frac{NA}{AK}=1 \Rightarrow \frac{3}{4}\cdot\frac{BM}{MN}\cdot\frac{4}{7}=1 \Rightarrow \frac{BM}{MN}=\frac{7}{3} \Rightarrow \frac{BM}{MN}=\frac{7}{10} \Rightarrow \frac{h_M}{h_C}=\frac{1}{5}
+    \]
+    \[
+    S_{KLMN}=S_{\triangle AKB} - S_{\triangle ANB}-(S_{\triangle ALB}-S_{\triangle AMB})=S_{\triangle ABC}(\frac{1}{2}-\frac{2}{7}-\frac{2}{7}+\frac{1}{5})
+    \]
+    \[
+    \Rightarrow S_{KLMN}=\frac{9}{70}S_{\triangle ABC}=54 \Rightarrow \bf{\underline{letter: T}}
+    \]
+\end{solution}
+
+
+\section{Day 16}
+We consider all sequences of $2m+1$ consecutive integers with the special property that the sum of the squares of the first $m + 1$ numbers is equal to the sum of the squares of the last $m$ numbers.
+
+The first such sequence occurs for $m = 1$, in the sequence ${3, 4, 5}$, since: $3^2+4^2=5^2$.
+
+\subsection{Challenger}
+Give the first number of the next sequence that satisfies this special property.
+
+\begin{solution}
+    \[
+    m=1 \Rightarrow S=\{x, x+1, x+2\} \Rightarrow x^2 + (x+1)^2 = (x+2)^2 \Rightarrow x^2 - 2x - 3=0
+    \]
+    \[
+    (x-3)(x+1)=0 \Rightarrow
+    \begin{cases}
+        \boxed{x_1 = 3} \\
+        x_2 = -1 \\
+    \end{cases} \Rightarrow X=\{3, 4, 5\}
+    \]
+    This is the only sequence for $m=1$.
+    \[
+    m=2 \Rightarrow S=\{x, x+1, x+2, x+3, x+4\} 
+    \]
+    \[
+    \Rightarrow x^2 + (x+1)^2 + (x+2)^2 = (x+3)^2 + (x+4)^2
+    \]
+    \[
+    \Rightarrow x^2-8x-20=0 \Rightarrow (x-10)(x+2)=0 \Rightarrow
+    \begin{cases}
+        \boxed{x_1 = 10} \\
+        x_2 = -2 \\
+    \end{cases}
+    \]
+    \[
+    \Rightarrow S=\{\boxed{10}, 11, 12, 13, 14\} \Rightarrow \bf{\underline{letter: G}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+How many positive integers $\le 2025$ are part of such a sequence?
+
+\begin{solution}
+    \[
+    x^2+(x+1)^2+(x+2)^2+\ldots+(x+m)^2=(x+m+1)^2+(x+m+2)^2+\ldots(x+2m)^2
+    \]
+    \[
+    \Rightarrow (m+1)x^2 + 2(1+2+\ldots+m)x + (1^2+2^2+\ldots+m^2)=mx^2+
+    \]
+    \[
+    2[(m+1)+(m+2)+\ldots+2m]+[(m+1)^2+(m+2)^2+\ldots+(2m)^2]
+    \]
+    \[
+    \Rightarrow x^2 + (1^2+2^2+\ldots+m^2) = 2m^2x + \underbrace{[(m+1)^2+(m+2)^2+\ldots+(2m)^2]}_{A}
+    \]
+    \[
+    A=m^3+2(1+2+\ldots+m)m + (1^2+2^2+\ldots+m^2)
+    \]
+    \[
+    \Rightarrow x^2=2m^2x+m^3+2(1+2+\ldots+m)m=2m^2x+m^3+2\frac{m(m+1)}{2}m
+    \]
+    \[
+    \Rightarrow x^2-2m^2x-m^2(2m+1)=0 \Rightarrow x=\frac{2m^2\pm \sqrt{4m^4+4m^2(2m+1)}}{2}
+    \]
+    \[
+    \Rightarrow x=m^2 \pm m\sqrt{m^2+2m+1}=m^2 \pm m(m+1) \Rightarrow
+    \begin{cases}
+        \boxed{x_1 = m(2m+1)} \\
+        x_2 = -1
+    \end{cases}
+    \]
+    \[
+    S=\{x,x+1,x+2,\ldots,x+2m\}
+    \]
+    \[
+    \max(S)=x+2m=m(2m+1)+2m=2m^2+3m\le2025 \Rightarrow m \le 31
+    \]
+    \[
+    \Rightarrow \boxed{S(m)= \{m(2m+1),m(2m+1)+1,m(2m+1)+2,\ldots,m(2m+1)+2m\}, \, m\le31}
+    \]
+    \[
+    \begin{cases}
+        m=1 \Rightarrow S=\{3, 4, 5\} \\
+        m=2 \Rightarrow S=\{10, 11, 12, 13, 14\} \\
+        m=3 \Rightarrow S=\{21, 22, 23, 24, 25, 26 , 27\} \\
+        \ldots \\
+        m=31 \Rightarrow S=\{1953, 1954, 1955, \ldots, 2015\} \\
+    \end{cases}
+    \]
+    $\forall k, \forall x \in S_{k+1}, \forall y \in S_k : x > y \Rightarrow$ For every $m$, the elements of $S$ are distinct.
+    \[
+    \sum_{m=1}^{31}|S(m)|=\sum_{m=1}^{31}(2m+1)=2\sum_{m=1}^{31}m+\sum_{m=1}^{31}1=2\frac{31\times32}{2}+31=31\times32+31
+    \]
+    \[
+    =31\times33=1023 \Rightarrow \bf{\underline{letter: H}}
+    \]
+\end{solution}
+
+
+\section{Day 17}
+\subsection{Challenger}
+Given $3$ similar isosceles triangles that touch each other at their bases, which all lie on the line $AB$ (see figure). The bases are in the ratio $1:2:3$. The area of the leftmost (smallest) triangle is $30$. $C$ is the vertex of the rightmost (largest) triangle.
+
+The line $AC$ cuts off a small triangle from the middle triangle. Calculate the area of that cut-off small triangle. Round your answer to the nearest whole number. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_17_1.png}
+    \caption{Day 17 - Challenger}
+    \label{fig:day17_1}
+\end{figure}
+
+\begin{solution} Let $h_P$ be the length of the altitude from any point $P$ to $AB$. From Figure \ref{fig:day17_1}:
+    \[
+    \begin{cases}
+        \triangle ADF \sim \triangle GCB \\
+        AF = \frac{1}{3} GB \\
+    \end{cases}
+    \Rightarrow h_D = \frac{1}{3} h_C
+    \]
+    \[
+    \begin{cases}
+        \triangle AHF \sim \triangle ACG \\
+        AF = \frac{1}{3} AG \\
+    \end{cases}
+    \Rightarrow h_H = \frac{1}{3} h_C
+    \]
+    \[
+    \begin{cases}
+        h_D = \frac{1}{3} h_C \\
+        h_H = \frac{1}{3} h_C \\
+    \end{cases}
+    \Rightarrow h_D = h_H
+    \]
+    \[
+    \begin{cases}
+        \angle DAF=\angle HFG \Rightarrow AD \parallel FH \\
+        h_D=h_H \Rightarrow AF \parallel DH 
+    \end{cases}\Rightarrow ADHF \text{ is parallelogram}
+    \]
+    \[
+    S_{\triangle ADJ} = S_{\triangle AJF} = S_{\triangle JHF} = \frac{1}{2}S_{\triangle ADF} = 15
+    \]
+    \[
+    \begin{cases}
+        \triangle JHF \sim \triangle HEI \\
+        HF=AD=\frac{1}{2}EF=EH
+    \end{cases}
+    \Rightarrow S_{\triangle JHF} = S_{\triangle HEI} = 15 \Rightarrow \bf{\underline{letter: L}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Given $4$ similar isosceles triangles that touch each other at their bases, which all lie on the line $AB$ (see figure). The bases are in the ratio $1:2:3:4$. The area of the leftmost (smallest) triangle is $30$. $C$ is the vertex of the rightmost (largest) triangle.
+
+The line $AC$ cuts off small triangles from the two middle triangles. Calculate the total area of these two cut-off small triangles. Round your answer to the nearest whole number. Attention: the figure is not drawn to scale.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_17_2.png}
+    \caption{Day 17 - Mastermind}
+    \label{fig:day17_2}
+\end{figure}
+
+\begin{solution} Let $h_P$ be the length of the altitude from any point $P$ to $AB$. From Figure \ref{fig:day17_2}:
+    \[
+     \begin{cases}
+         \triangle GEH \sim \triangle OCB \\
+         GH = \frac{1}{2} OB \\
+     \end{cases}
+     \Rightarrow h_E = \frac{1}{2} h_C
+    \]
+    \[
+    \begin{cases}
+         \triangle ALH \sim \triangle ACO \\
+         AH = \frac{1}{2} AO \\
+     \end{cases}
+     \Rightarrow h_L = \frac{1}{2} h_C
+    \]
+    \[
+    \begin{cases}
+        h_E = \frac{1}{2} h_C \\
+        h_L = \frac{1}{2} h_C \\
+    \end{cases}
+    \Rightarrow h_E = h_L \xRightarrow{EG \parallel LH} EG=EH=LH
+    \]
+    \[
+    \begin{cases}
+         \triangle APG \sim \triangle ALH \\
+         AG = \frac{1}{3} AH \\
+     \end{cases}
+     \Rightarrow PG = \frac{1}{3} LH \xRightarrow{LH=EG} PG = \frac{1}{3} EG \Rightarrow PG = \frac{1}{2}EP
+    \]
+    \[
+    \begin{cases}
+         \triangle PNG \sim \triangle PEK \\
+         PG = \frac{1}{2} EP \\
+     \end{cases}
+     \Rightarrow KP = 2 PN
+    \]
+    \[
+    \frac{AD}{EG} = \frac{AD}{3PG}=\frac{1}{2} \Rightarrow 2AD=3PG \Rightarrow AD=\frac{3}{2}PG
+    \]
+    \[
+    \begin{cases}
+         \triangle ADN \sim \triangle NPG \\
+         AD=\frac{3}{2}PG \\
+     \end{cases}
+     \Rightarrow AN = \frac{3}{2} PN \xRightarrow{KP = 2 PN} AN = \frac{3}{4} KP
+    \]
+    \[
+    \begin{cases}
+         \triangle ADN \sim \triangle PEK \\
+         AN = \frac{3}{4} KP \\
+     \end{cases}
+     \Rightarrow S_{\triangle PEK} = \frac{16}{9} S_{\triangle ADN}
+    \]
+    \[
+    \begin{cases}
+        FH=3AD \\
+        LH=EH= 2AD \\
+    \end{cases}
+    \Rightarrow FL=AD \xRightarrow{\triangle ADN \sim \triangle FLM} S_{\triangle FLM} = S_{\triangle ADN}
+    \]
+    \[
+    \Rightarrow S_{\triangle PEK} + S_{\triangle FLM} = \frac{25}{9}S_{\triangle ADN}
+    \]
+    \[
+    \begin{cases}
+         \triangle ADG \sim \triangle OCB \\
+         AG = \frac{1}{4} OB \\
+     \end{cases}
+     \Rightarrow h_C = 4h_D \quad
+     \begin{cases}
+         \triangle ANG \sim \triangle ACB \\
+         AG = \frac{1}{10} AB \\
+     \end{cases}
+     \Rightarrow h_N = \frac{1}{10}h_C
+    \]
+    \[
+    \Rightarrow h_N = \frac{2}{5}h_D \Rightarrow S_{\triangle ANG} = \frac{2}{5} S_{\triangle ADG} \Rightarrow S_{\triangle ADN} = \frac{3}{5}S_{\triangle ADG}
+    \]
+    \[
+    \Rightarrow S_{\triangle PEK} + S_{\triangle FLM} = \frac{5}{3}S_{\triangle ADG}=50 \Rightarrow \bf{\underline{letter: F}}
+    \]
+\end{solution}
+
+
+\section{Day 18}
+We define a number as unary by $d$ if the number becomes divisible by $d$ after appending one or more digits '$1$' to its end. For example: $14$ is unary by $17$, because $1411 = 17 \times 83$. Another example: All numbers are unary by $3$.
+
+\subsection{Challenger}
+What percentage of all positive integers is unary by $11$? Provide a percentage between $0$ and $100$, rounded to the nearest whole number.
+
+\begin{solution} For any $k$-digit number $n=\overline{d_0 d_1d_2\ldots d_{k-1}}=\sum_{i=0}^{k-1} d_i10^i$:
+    \[
+    n \equiv 0\,(mod\,11) \Longleftrightarrow S_n=\sum_{i=0}^{k-1} (-1)^id_i \equiv 0 \,(mod\,11)
+    \]
+    \[
+    n_1=\overline{d_0 d_1d_2\ldots d_{k-1}1}, \,\,n_2=\overline{d_0 d_1d_2\ldots d_{k-1}11},\,\, n_3=\overline{d_0 d_1d_2\ldots d_{k-1}111},\,\,\ldots
+    \]
+    \[
+    \begin{cases}
+        \text{if} \,\,\, k \equiv 0 \,(mod\,2) \Rightarrow S_{n_1}=S_n+1,\,\, S_{n_2}=S_n,\,\, S_{n_3}=S_n+1,\,\,\ldots \\
+        \text{if} \,\,\, k \equiv 1 \,(mod\,2) \Rightarrow S_{n_1}=S_n-1,\,\, S_{n_2}=S_n,\,\, S_{n_3}=S_n-1,\,\,\ldots \\
+    \end{cases}
+    \]
+    \[
+    n \text{ is unary by }11\Rightarrow
+    \begin{cases}
+        k \equiv 0 \,(mod\,2) \text{ and } S_n \equiv 0,\,10\,(mod\,11) \\
+        k \equiv 1 \,(mod\,2) \text{ and } S_n \equiv 0,\,1\,(mod\,11) \\
+    \end{cases}
+    \]
+    \[
+    \Rightarrow n\equiv0, 1\,(mod\,11) \Rightarrow \frac{2}{11} \text{ of all positive integers} \Rightarrow \approx18\% \Rightarrow \bf{\underline{letter: E}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+What percentage of all positive integers is unary by $77$? Provide a percentage between $0$ and $100$, rounded to the nearest whole number.
+
+\begin{solution} For any number $n=\overline{d_0 d_1 d_2\ldots d_{k-1}}$:
+    \[
+    P_n=\lfloor\frac{n}{10}\rfloor - 2(n\, mod\,\,10)=\overline{d_0 d_1 d_2\ldots d_{k-2}} - 2d_{k-1}
+    \]
+    \[
+    n \equiv 3P_n \,(mod\,7) \Rightarrow n \equiv 0\,(mod\,7) \Longleftrightarrow P_n=\lfloor\frac{n}{10}\rfloor - 2(n\, mod\,\,10) \equiv 0 \,(mod\,7)
+    \]
+    \[
+    n_1=\overline{d_0 d_1d_2\ldots d_{k-1}1}, \,\,n_2=\overline{d_0 d_1d_2\ldots d_{k-1}11},\,\, n_3=\overline{d_0 d_1d_2\ldots d_{k-1}111},\,\,\ldots
+    \]
+    
+    \[
+    n_1 \equiv 0 \,(mod\,7)\Rightarrow P_{n_1}=n-2 \equiv 0\,(mod\,7) \Rightarrow n \equiv 2\,(mod\,7)
+    \]
+    
+    \[
+    n_2 \equiv 0 \,(mod\,7)\Rightarrow P_{n_2}=n_1-2 \equiv 0\,(mod\,7)
+    \]
+    \[
+    \Rightarrow n_1 \equiv 2\,(mod\,7) \Rightarrow 3P_{n_1}=3(n-2)\equiv2\,(mod\,7) \Rightarrow 3n \equiv 8\equiv 1\,(mod\,7)
+    \]
+    \[
+    \Rightarrow n \equiv 5\,(mod\,7)
+    \]
+    
+    \[
+    n_3 \equiv 0 \,(mod\,7)\Rightarrow P_{n_3}=n_2-2 \equiv 0\,(mod\,7)
+    \]
+    \[
+    \Rightarrow n_2 \equiv 2\,(mod\,7) \Rightarrow 3P_{n_2}=3(n_1-2)\equiv2\,(mod\,7) \Rightarrow 3n_1\equiv 1\,(mod\,7)
+    \]
+    \[
+    \Rightarrow 9P_{n_1}=9(n-2)\equiv 1\,(mod\,7) \Rightarrow 9n \equiv 19 \equiv 5\,(mod\,7)
+    \]
+    \[
+    \Rightarrow 9n\equiv-2\equiv-9\,(mod\,7) \Rightarrow n\equiv6\,(mod\,7)
+    \]
+    \text{The pattern repeats every 6 ones appended to }n.
+    \[
+    \begin{cases}
+        n_1 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 2\,(mod\,7) \\
+        n_2 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 5\,(mod\,7) \\
+        n_3 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 6\,(mod\,7) \\
+        n_4 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 4\,(mod\,7) \\
+        n_5 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 1\,(mod\,7) \\
+        n_6 \equiv 0 \,(mod\,7)\Rightarrow  n \equiv 0\,(mod\,7) \\
+    \end{cases}
+    \]
+    \begin{table}[h!]
+    \centering
+    \begin{tabular}{c c c c}
+        \hline
+        \textbf{Appended 1s} & \textbf{Req. Mod 7} ($n \equiv$) & \textbf{Req. Mod 11} ($n \equiv$) & \textbf{Valid} $n \pmod{77}$ \\ \hline
+        1 & 2 & 1 & 23 \\ \hline
+        2 & 5 & 0 & 33 \\ \hline
+        3 & 6 & 1 & 34 \\ \hline
+        4 & 4 & 0 & 11 \\ \hline
+        5 & 1 & 1 & 1 \\ \hline
+        6 & 0 & 0 & 0 \\ \hline
+    \end{tabular}
+    \caption{Modular Conditions for Unary by 77}
+    \label{tab:unary77}
+\end{table}
+
+    \[
+    n \text{ is unary by }77\Rightarrow n\equiv0,1,11,23,33,34\,(mod\,77) 
+    \]
+    \[
+    \Rightarrow \frac{6}{77} \text{ of all positive integers} \Rightarrow \approx8\% \Rightarrow \bf{\underline{letter: R}}
+    \]
+\end{solution}
+
+
+\section{Day 19}
+In a pond, $6$ stones are arranged in a circle. A frog sits on one of the stones. It jumps clockwise, first $2$ stones forward, then $5$, then $3$, then $1$, and finally $4$ stones forward. In doing so, the frog visits each stone exactly once, never lands twice on the same stone, and has jumps which are all of different sizes.
+
+If the frog had jumped in the order $1, 2, 3, 4, 5$, it would have landed back on its starting stone after the third jump. And with the order $1, 4, 5, 3, 2$, the fourth jump would land on the same stone as the first jump.
+
+The jump sequence $2, 5, 3, 1, 4$ can be written as $25314$. We call this a ‘frog jump number’ for $6$ stones. Note: the frog cannot jump further than a full circle.
+
+\subsection{Challenger}
+Determine the smallest frog jump number for a pond with $9$ stones. If such a number does not exist, give $0$ as your answer.
+
+\begin{solution} The pond has $n_{stone} = 9$ stones. The frog starts on one stone and makes $n_{jump}=n_{stone}-1=8$ jumps to visit every other stone once. The set of jump sizes is:
+    \[
+    N=\{1, 2, 3, \ldots, n_{jump}\}
+    \]
+Then, the sequence of jump sizes $J$ is:
+    \[
+    J=\{j_i|j_i \in N, \, i \in N\} 
+    \]
+where each $j_i$ is unique. Therefore, total displacement $d$ is:
+    \[
+    d=\sum_{i=1}^{n_{jump}}j_i=\sum_{i=1}^8j_i=\frac{8\times9}{2}=36
+    \]
+    \[
+    d=36\equiv0 \,(mod\,9) \Rightarrow \text{ The frog returns to the starting stone}\Rightarrow\!\Leftarrow
+    \]
+    \[
+    \Rightarrow \text{answer}=0 \Rightarrow \bf{\underline{letter: A}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Determine the smallest frog jump number for a pond with $10$ stones. If such a number does not exist, give $0$ as your answer.
+
+\begin{solution} Total displacement $d$ is:
+    \[
+    d=\sum_{i=1}^{n_{jump}}j_i = \sum_{i=1}^9j_i=\frac{9\times10}{2}=45
+    \]
+    \[
+    d=45\equiv5 \,(mod\,10) \Rightarrow \text{ The frog lands on the fifth stone relative to the start}
+    \]
+Using the search algorithm in the Python code, the smallest frog jump number is:
+    \[
+    \text{answer}=123675498 \Rightarrow \bf{\underline{letter: O}}
+    \]
+\end{solution}
+
+
+\section{Day 20}
+\subsection{Challenger}
+Points $A$, $B$, $C$, $D$ and $E$ form the vertices of a regular pentagon. We connect $A$ to $C$ and $D$; $B$ to $D$ and $E$ and also $C$ to $E$. This creates a star with $5$ star points.
+
+Calculate the sum of the angles of these $5$ star points. Round your answer to the nearest whole number.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_20_1.png}
+    \caption{Day 20 - Challenger}
+    \label{fig:day20_1}
+\end{figure}
+
+\begin{solution} As seen in Figure \ref{fig:day20_1}:
+    \[
+    \angle x = \frac{\overset{\frown}{AB}}{2}=\frac{360^{\circ}}{10}=36^{\circ} \Rightarrow \text{Sum of angles of star}=180 \Rightarrow \bf{\underline{letter: D}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+On the sides of a square with a perimeter of $34$, we mark $17$ points, such that the distance between each pair of adjacent points (measured along the side) is $2$. We connect each of these points to the point $7$ steps counterclockwise and the point $7$ steps clockwise. This creates a star with $17$ star points.
+
+Calculate the sum of the angles of these $17$ star points. Round your answer to the nearest whole number. If this sum depends on the position of the $17$ points on the square, answer $0$.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{day_20_2.png}
+    \caption{Day 20 - Mastermind}
+    \label{fig:day20_2}
+\end{figure}
+
+\begin{solution} The star polygon is shown in Figure \ref{fig:day20_2}, which is a star polygon $\{n/k\}$ with $n=17$ vertices and $k=7$ step size. The sum of the internal angles of the vertices of a star polygon $\{n/k\}$ is given by the formula below:
+    \[
+    \text{Sum of internal angles} = (n - 2k) \times 180^\circ = 540^\circ \Rightarrow \bf{\underline{letter: M}}
+    \]
+    This sum is a topological invariant, so it does not depend on the geometric shape of the outer boundary as long as it is convex.
+\end{solution}
+
+
+\section{Day 21}
+The powers of two are all numbers of the form $2^k$, where $k$ is an integer greater than or equal to $0$.
+
+A number is called a series sum if it is the sum of two or more consecutive integers. For example: $34$ is a series sum because $7+8+9+10=34$.
+
+\subsection{Challenger}
+What is the smallest number that is both a power of two and a series sum? If no such number exists, give $0$.
+
+\begin{solution} Sum of $m\geq2$ consecutive integers starting from $n\geq1$ is:
+    \[
+    S=n+(n+1)+(n+2)\ldots(n+m-1)=\sum_{i=0}^{m-1}(n+i)
+    \]
+    \[
+    =mn\sum_{i=0}^{m-1}i=mn\frac{m(m-1)}{2}=\frac{m^2-m+2mn}{2}=\frac{m(2n+m-1)}{2}
+    \]
+    \[
+    \Rightarrow 2S = m(2n+m-1)
+    \]
+    \[
+    \begin{cases}
+        \text{if } m \text{ is even}\Rightarrow 2n+m-1 \text{ must be odd} \\
+        \text{if } m \text{ is odd}\Rightarrow 2n+m-1 \text{ must be even} \\
+    \end{cases}
+    \Rightarrow S \text{ must contain odd factors}
+    \]
+    \[
+    \Rightarrow S \neq 2^k \Rightarrow \text{answer}=0 \Rightarrow \bf{\underline{letter: S}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+What is the smallest positive integer that is neither a power of two nor a series sum? If no such number exists, give $0$.
+
+\begin{solution}
+    \[
+    S \neq 2^k \Rightarrow S=2^k\times l\;\;\text{where}\;\;k\geq0 \;\;\text{and}\;\;l\;\;\text{is an odd integer}>1
+    \]
+    \[
+    \Rightarrow 2S=2^{k+1}\times l \Rightarrow 2S\;\text{has two distinct factors, one odd and one even}
+    \]
+    \[
+    n\geq1\Rightarrow 2n-1\geq1 \Rightarrow 2n+m-1\geq m
+    \]
+    \[
+    2S = m(2n+m-1)=2^{k+1}\times l
+    \Rightarrow
+    \begin{cases}
+        m=\min(2^{k+1}, l) \\
+        2n+m-1=\max(2^{k+1}, l) \\
+    \end{cases}
+    \]
+    \[
+    \Rightarrow 2n=\max(2^{k+1}, l)-m+1=\max(2^{k+1}, l) - \min(2^{k+1}, l)+1 = |2^{k+1}-l|+1
+    \]
+    \[
+    \begin{cases}
+        2^{k+1}\; \text{is even} \\
+        l\; \text{is odd} \\
+    \end{cases}
+    \Rightarrow |2^{k+1}-l|\; \text{is odd} \Rightarrow n\; \text{is always a valid integer}
+    \]
+    \[
+    \begin{cases}
+        \min(2^{k+1})=2 \\
+        \min(l)=3 \\
+    \end{cases}
+    \Rightarrow \min(m)=\min(\min(2^{k+1}, l))=2 \Rightarrow m\geq2
+    \]
+    $\Rightarrow$ We can always find valid $m$ and $n$ for any $S\neq2^k$. Therefore, a positive integer that is neither a power of two nor a series sum does not exist.
+    \[
+    \Rightarrow \text{answer}=0 \Rightarrow \bf{\underline{letter: Z}}
+    \]
+\end{solution}
+
+
+\section{Day 22}
+A number is self-dividing from the left if each digit is a divisor of the number formed by the digits to its left, e.g.: $513$ because $5$ is divisible by $1$, and $51$ is divisible by $3$. A number is self-dividing from the right if each digit is a divisor of the number formed by the digits that follow, e.g.: $7210$ because $0$ is divisible by $1$, $10$ is divisible by $2$, and $210$ is divisible by $7$.
+
+\subsection{Challenger}
+Determine the smallest number that is self-dividing from the left, that contains all odd digits at least once.
+
+\begin{solution} For a an $n$-digit number $N=\overline{d_1d_2d_3\ldots d_n}$:
+    \[
+    N \text{ is self-dividing from the left} \Longleftrightarrow \forall k \in[2,n]:d_k\neq 0,\;d_k\,|\,\overline{d_1d_2d_3\ldots d_{k-1}}
+    \]
+    \[
+    \text{if } d_k=5: 5\,|\,\overline{d_1d_2d_3\ldots d_{k-1}} \xRightarrow{d_{k-1}\neq 0} d_{k-1}=5 \Rightarrow d_1=d_2=\ldots=d_k=5
+    \]
+    \[
+    N \text{ must contain }5 \Rightarrow d_1=5
+    \]
+    Using the search algorithm in the Python code: Answer=$5117139 \Rightarrow \bf{\underline{letter: T}}$
+\end{solution}
+
+\subsection{Mastermind}
+Numbers can also be self-dividing from both the left and the right. This applies, for example, to $3333$ and $44444$. In other words, to all numbers made up of the same digit.
+
+What is the maximum number of different digits a number can contain if it is self-dividing from both the left and the right? These digits may occur more than once. Give as your answer the smallest number that contains that many different digits.
+
+\begin{solution} For a an $n$-digit number $N=\overline{d_1d_2d_3\ldots d_n}$:
+    \[
+    N \text{ is self-dividing from the left} \Longleftrightarrow \forall k \in[2,n]:d_k\neq 0,\;d_k\,|\,\overline{d_1d_2d_3\ldots d_{k-1}}
+    \]
+    \[
+    N \text{ is self-dividing from the right} \Longleftrightarrow \forall k \in[1,n-1]:d_k\neq 0,\;d_k\,|\,\overline{d_{k+1}d_{k+2}\ldots d_{n}}
+    \]
+    \[
+    \text{if } d_k=5: 
+    \begin{cases}
+        5\,|\,\overline{d_1d_2d_3\ldots d_{k-1}} \xRightarrow{d_{k-1}\neq 0} d_{k-1}=5 \Rightarrow d_1=d_2=\ldots=d_k=5 \\
+        \text{and} \\
+        5\,|\,\overline{d_{k+1}d_{k+2}\ldots d_{n}} \xRightarrow{d_n\neq 0} d_n=5 \Rightarrow d_k=d_{k+1}=\ldots=d_n=5 \
+    \end{cases}
+    \]
+    \[
+    \Rightarrow d_1=d_2=\ldots=d_n=5
+    \]
+    Similarly, if $2\,|\,d_k \Rightarrow 2\,|\,d_1,d_2,\ldots,d_n$ \\
+    
+    $\Rightarrow N$ can consist of either only $5$s, only odd digits except $5$, or only even digits except $0$. Therefore, maximum number of different digits is $4$.\\
+
+    Using the search algorithm in the Python code, the solution is: $93177\Rightarrow \bf{\underline{letter: T}}$
+\end{solution}
+
+
+\section{Day 23}
+Pim and Bert go swimming in a river. They are good swimmers; their swimming speed is twice the speed of the river’s current. Pim starts $120$ meters upstream from Bert. They swim toward each other. When they meet, they tag each other and return to their starting points. Once back, they turn around again, and continue this process — swimming toward each other, tagging, returning — until they both arrive at their own starting point at the same time.
+
+\subsection{Challenger}
+There may have been moments when they were swimming in the same direction. If you think not, give 0 as your answer. If you think yes, give the total distance they swam in the same direction. Round your answer to the nearest whole meter.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_23_1.png}
+    \caption{Day 23 - Challenger}
+    \label{fig:day23_1}
+\end{figure}
+
+\begin{solution} Figure \ref{fig:day23_1} shows the space-time diagram of the movements. The river flows in the $x$ direction. Take $v$ as the speed of the river's current. Therefore, the speed of swimming upstream is $v$ and downstream $3v$.
+    \[
+    BD \parallel EF, \; BE \parallel DF \Rightarrow 
+    \begin{cases}
+        \angle EBD = \angle EFD \Rightarrow \angle ABC = \angle GFH \\
+        BD = EF \\
+        BE = DF \\
+    \end{cases}
+    \]
+    \[
+    AE \parallel DH,\; AD \parallel EH \Rightarrow AD=EH \xRightarrow{BD=EF} AB=FH 
+    \]
+    \[
+    CE \parallel DG,\; EG \parallel CD \Rightarrow CE=DG \xRightarrow{BE=DF} CB=FG
+    \]
+    \[
+    \Rightarrow \triangle ABC = \triangle HFG \Rightarrow \angle CAB = \angle GHF \xRightarrow{AD \parallel EH} AC \parallel GH
+    \]
+    \[
+    \Rightarrow AC \parallel GH \Rightarrow GH \perp CH
+    \]
+    They arrive at the same time to their starting points after tagging each other twice. The total distance in which the two swim in the same direction is $JI=KL$. Since downstream swimming speed is three time that of upstream swimming:
+    \[
+    AE = 3CD,\; CD = AJ \Rightarrow \frac{JE}{AE}=\frac{2}{3}
+    \]
+    \[
+    \triangle JEI \sim \triangle AEC,\; \frac{JE}{AE}=\frac{2}{3} \Rightarrow \frac{JI}{AC}=\frac{2}{3} \Rightarrow JI=80
+    \]
+    \[
+    \begin{cases}
+        JE \parallel DL \\
+        JD \perp JE \\
+        EL \perp DL \\
+    \end{cases}
+    \Rightarrow JD = EL, \quad
+    \begin{cases}
+        ID \parallel EK \\
+        IE \parallel DK \\
+    \end{cases}
+    \Rightarrow ID = EK
+    \]
+    \[
+    \Rightarrow JI=KL=80 \Rightarrow \bf{\underline{letter: O}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Jonneke joins in. She swims at the same speed as Pim and Bert. The two boys start again at their original positions; Jonneke starts exactly in the middle. She first swims toward Pim. When she meets him, she tags him and turns around toward Bert. When she meets Bert, she tags him and turns back toward Pim. And so on.
+
+Pim turns around each time he tags Jonneke, and also each time he reaches his starting point. Bert does the same. They continue this process until either all three are at the same point, or all three are simultaneously back at their own starting points — whichever happens first.
+
+There may have been moments when all three were swimming in the same direction. If you think not, give $0$ as your answer. If you think yes, give the total distance they swam in the same direction. Round your answer to the nearest whole meter.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{day_23_2.png}
+    \caption{Day 23 - Mastermind}
+    \label{fig:day23_2}
+\end{figure}
+
+\begin{solution} Figure \ref{fig:day23_2} shows the space-time diagram of the movements. The shaded regions shows the moments all three were swimming in the same direction. Taking a similar approach to the Challenger problem and using the parallelism, perpendicularity, and triangle equality relations, it can be shown that $G$, $J$, and $H$ are on a single line and $GH \perp CH$. Therefore, all three arrive simultaneously back at their own starting points at that point in time. It can also be seen that the three never meet at the same point. Similar to the Challenger problem, we can obtain:
+    \[
+    TA_1=H_1Q_1=J_1U=VK_1=L_1N_1=O_1W=\frac{1}{3}AI=\frac{1}{6}AC=20
+    \]
+    \[
+    \Rightarrow \text{answer}=2\times20=40 \Rightarrow \bf{\underline{letter: O}}
+    \]
+\end{solution}
+
+
+\section{Day 24}
+A ‘step number’ is a number consisting of at least $3$ strictly increasing numbers with a fixed 'step size'. For example, $357$ is a step number with $3$ steps and step size $2$, and $591317$ is a step number with $4$ steps and step size $4$ $(5|9|13|17)$.
+
+We define a step number as "double-stepped" if the same number has both $m$ steps with step size $s$, and $n$ steps with step size $t$, with ${m, s} \neq {n, t}$.
+
+\subsection{Challenger}
+Give the smallest double-stepped number.
+
+\begin{solution} Using the search algorithm in the Python code:
+    \[
+    \text{answer}=12345 \Rightarrow \bf{\underline{letter: Q}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+Do double-stepped numbers exist with $m = n$, but $s < t$? If it exists, give the smallest number. If you think not, answer $0$.
+
+\begin{solution} Using the search algorithm in the Python code:
+    \[
+    \text{answer}=173145 \Rightarrow \bf{\underline{letter: C}}
+    \]
+\end{solution}
+
+
+\end{document}
