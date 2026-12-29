@@ -1,0 +1,1381 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{pgfplots}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{booktabs}
+\usetikzlibrary{fillbetween}
+
+\pgfplotsset{compat=1.18}
+
+\newenvironment{solution}
+  {\renewcommand\qedsymbol{$\blacksquare$}\begin{proof}[Solution]}
+  {\end{proof}}
+
+\setlength{\parindent}{0pt}
+
+\title{Advent of Math 2026 - Solutions}
+\author{Ali E. Milani}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Solutions}
+\begin{itemize}
+    \item Challenger: WHENEVER \quad WILLCARS \quad DRIVEONH
+    \item Mastermind: WALK \quad ONCE \quad MENT
+\end{itemize}
+
+
+\section{Day 1}
+The positive whole number $N$ has a ``special'' property.
+
+\begin{itemize}
+    \item If you subtract 1, it is divisible by 2.
+    \item If you subtract 2, it is divisible by 3.
+    \item If you subtract 3, it is divisible by 4.
+    \item If you subtract 4, it is divisible by 5.
+    \item If you subtract 5, it is divisible by 6.
+    \item If you subtract 6, it is divisible by 7.
+\end{itemize}
+
+\subsection{Challenger}
+What is the smallest number $N$ that has this property?
+
+\begin{solution}
+    \[\begin{cases}
+        N - 1 \equiv 0 \pmod{2} \\
+        N - 2 \equiv 0 \pmod{3} \\
+        \ldots \\
+        N - 6 \equiv 0 \pmod{7}
+    \end{cases} \Rightarrow
+    \begin{cases}
+        N - 1 + 2 \equiv 0 \pmod{2} \\
+        N - 2 + 3 \equiv 0 \pmod{3} \\
+        \ldots \\
+        N - 6 + 7 \equiv 0 \pmod{7}
+    \end{cases}\]
+    \[\Rightarrow N + 1 \equiv 0 \pmod{m}, \quad m \in \{2, 3, 4, 5, 6, 7\}\]
+    \[\Rightarrow N + 1 = \operatorname{lcm}(2, 3, 4, 5, 6, 7) = 2^2 \times 3 \times 5 \times 7 = 420\]
+    \[\Rightarrow N = 419 \Rightarrow \bf{\underline{letter: W}}\]
+\end{solution}
+
+
+\section{Day 2}
+A greengrocer has stacked oranges on their stall in the shape of a perfect tetrahedron. Later, they sell the topmost orange. They then divide the remaining oranges into two, not necessarily equal, portions, so that each portion can be restacked as a perfect tetrahedron.
+
+\subsection{Challenger}
+What is the smallest number of oranges the greengrocer could have started with?
+
+\begin{solution}
+The oranges make up the so-called tetrahedral numbers. Let $N_i$ be the $i^{\text{th}}$ tetrahedral number:
+    \[
+    N_0 = 0, \quad N_1 = N_0 + 1 = 1, \quad N_2 = N_1 + 1 + 2 = 4, \quad \ldots
+    \]
+    \[
+    N_i = N_{i-1} + \sum_{x=1}^i x = N_{i-1} + \frac{i(i+1)}{2}
+    \]
+    \[
+    N_i = N_i - N_{i-1} + N_{i-1} - N_{i-2} + \ldots + N_1 - N_0 = \sum_{x=1}^i x + \sum_{x=1}^{i-1} x + \ldots + \sum_{x=1}^1 x
+    \]
+    \[
+    N_i = \sum_{k=1}^i \frac{k(k+1)}{2} = \frac{1}{2}\left(\sum_{k=1}^i k^2 + \sum_{k=1}^i k\right) = \frac{1}{2}\left(\frac{i(i+1)(2i+1)}{6} + \frac{i(i+1)}{2}\right)
+    \]
+    \[
+    \Rightarrow N_i = \frac{i(i+1)(i+2)}{6}
+    \]
+    We seek the smallest $a$ such that
+    \[
+    N_a - 1 = N_b + N_c, \quad 1 \le c \le b < a.
+    \]
+    First, assume $b = a - 1$:
+    \[
+    N_a - N_{a-1} = N_c + 1 \Rightarrow \frac{a(a+1)}{2} = \frac{c(c+1)(c+2)}{6} + 1.
+    \]
+    Testing $a = 2, 3, 4, 5$ yields $\frac{a(a+1)}{2} - 1 \in \{2, 5, 9, 14\}$, none of which are tetrahedral numbers ($1, 4, 10, 20, \ldots$). For $a = 6$:
+    \[
+    a = 6, \, b = 5, \, c = 4 \Rightarrow N_a = N_6 = 56 \quad (56 - 1 = 35 + 20).
+    \]
+    To verify that no smaller solution exists with $b \le a - 2$, observe that:
+    \[
+    N_b + N_c \le 2N_{a-2} \Rightarrow N_a - 1 \le 2N_{a-2} \Rightarrow N_a - 2N_{a-2} - 1 \le 0.
+    \]
+    Substituting the closed form and multiplying by $6$:
+    \[
+    a(a+1)(a+2) - 2a(a-1)(a-2) - 6 \le 0
+    \]
+    \[
+    (a^3 + 3a^2 + 2a) - (2a^3 - 6a^2 + 4a) - 6 \le 0
+    \]
+    \[
+    -a^3 + 9a^2 - 2a - 6 \le 0 \Rightarrow a^3 - 9a^2 + 2a + 6 \ge 0.
+    \]
+    Rewriting this as $a^2(a - 9) + 2a + 6 \ge 0$, we see that for any $2 \le a \le 8$:
+    \[
+    a^2(a - 9) + 2a + 6 \le -a^2 + 2a + 6,
+    \]
+    which is strictly negative for $a \in \{2, 3, 4, 5\}$. Thus, no solution with $b \le a - 2$ exists for $a < 6$ (and $a = 1$ gives $N_1 - 1 = 0$, which cannot equal the sum of two positive tetrahedral numbers).
+
+    Therefore, the smallest such tetrahedral number is $N_6 = 56$.
+    \[\Rightarrow \bf{ \underline{letter: H}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+The next day, the greengrocer again starts with his oranges stacked in the shape of a perfect tetrahedron. And after selling the topmost orange, he again divides the remaining oranges into two perfect tetrahedrons.
+
+Then he sells the topmost orange of one of these tetrahedrons. And again he divides the remaining oranges of that tetrahedron into two tetrahedrons.
+
+What is the smallest number of oranges the greengrocer could have started with on this day?
+
+\begin{solution}
+    We seek the smallest $a$ such that
+    \[
+    N_a - 1 = N_b + N_c \quad \text{and} \quad N_b - 1 = N_d + N_e,
+    \]
+    for positive integers $a, b, c, d, e$ with $b, c < a$ and $d, e < b$.
+    
+    The first eleven tetrahedral numbers:
+    \[
+    N_1 = 1,\; N_2 = 4,\; N_3 = 10,\; N_4 = 20,\; N_5 = 35,\; N_6 = 56,\; N_7 = 84,\; N_8 = 120
+    \]
+    \[
+    N_9 = 165,\; N_{10} = 220,\; N_{11} = 286
+    \]
+    The smallest splittable tetrahedral number is $N_6 = 56$, so $b \ge 6$ and thus $a \ge 7$. We check each $a$ in turn, tracking all splittable $N_a$ as candidates for $b$. $N_{11} = 286$ splits into $N_9 + N_8$ ($286 - 1 = 165 + 120$), and $N_8 = 120$ splits into $N_7 + N_5$ ($120 - 1 = 84 + 35$). Therefore, the smallest possible starting number is $286$.
+    \[\Rightarrow \bf{\underline{letter: W}}\]
+\end{solution}
+
+
+\section{Day 3}
+The function $f(.)$ maps positive integers to positive integers. The following values are given:
+
+\begin{itemize}
+    \item $f(4)=7$
+    \item $f(5)=17$
+    \item $f(7)=4$
+    \item $f(13)=31$
+    \item $f(15)=18$
+    \item $f(25)=19$
+    \item $f(31)=13$
+    \item $f(35)=167$
+    \item $f(37)=37$
+\end{itemize}
+
+\subsection{Challenger}
+Determine $f(2026)$.
+
+\begin{solution} The function multiplies the input by $3$, reverses the decimal digits, and divides the result by $3$.
+    \[f(n) = \frac{rev(3n)}{3}\]
+    Divisibility by $3$ depends on the sum of digits, not their order, so the result is always a positive integer for every $n \in \mathbb{Z}_{>0}$. Therefore:
+    \[f(2026)=2902 \Rightarrow \bf{\underline{letter: E}}\]
+\end{solution}
+
+
+\section{Day 4}
+
+\subsection{Challenger}
+
+Eight similar rectangles, each taller than it is wide, fit together perfectly to form a square.
+
+The smallest rectangles each have an area of 1.
+
+Determine the area of the square. Round to the nearest whole number.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{4-1.png}
+    \caption{Day 4 -- Challenger}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+    Let each of the two smallest rectangles have height $x$ and width $1/x$ (with $x > 1$), so that their area is $1$ and the common height-to-width aspect ratio of all eight similar rectangles is $r = x^2 > 1$.
+    
+    Let $y$ be the height of each of the three congruent rectangles along the top-right edge. Since each rectangle has aspect ratio $x^2$, its width is $\frac{y}{x^2}$. Expressing the dimensions of the remaining rectangles in terms of $x$ and $y$:
+    \begin{itemize}
+        \item \textbf{Top-left rectangle:} Its height spans the top-right rectangles and the two smallest rectangles stacked vertically, so its height is $y + 2x$ and its width is $\frac{y + 2x}{x^2}$.
+        \item \textbf{Bottom-left rectangle:} Its width spans the top-left rectangle and the two smallest rectangles, giving width $\frac{y + 2x}{x^2} + \frac{1}{x} = \frac{y + 3x}{x^2}$ and height $x^2 \cdot \frac{y + 3x}{x^2} = y + 3x$.
+        \item \textbf{Bottom-right rectangle:} Its width is the combined width of the three top-right rectangles minus the width of the smallest rectangle:
+        \[
+            \frac{3y}{x^2} - \frac{1}{x} = \frac{3y - x}{x^2},
+        \]
+        so its height is $3y - x$.
+    \end{itemize}
+    
+    Equating the left and right total heights of the square gives:
+    \[
+        (y + 2x) + (y + 3x) = y + (3y - x) \implies 5x + 2y = 4y - x \implies y = 3x.
+    \]
+    Thus, the total height of the square is $5x + 2y = 11x$, and the total width along the top edge is:
+    \[
+        \frac{y + 2x}{x^2} + \frac{3y}{x^2} = \frac{2x + 4y}{x^2} = \frac{14x}{x^2} = \frac{14}{x}.
+    \]
+    Because the overall figure is a square, its width equals its height:
+    \[
+        \frac{14}{x} = 11x \implies x^2 = \frac{14}{11}.
+    \]
+    The area of the square is therefore:
+    \[
+        A = (11x)\left(\frac{14}{x}\right) = 11 \times 14 = 154.  \Rightarrow \bf{\underline{letter: N}}
+    \]
+\end{solution}
+
+\subsection{Mastermind}
+
+In this perfect square, there are five similar rectangles. The area of the smallest rectangle is 10.
+
+Determine the area of the square. Round to the nearest whole number.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{4-2.png}
+    \caption{Day 4 -- Mastermind}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+    Let $r > 1$ denote the common aspect ratio (longer side divided by shorter side) of all five similar rectangles, and let $a$ be the height (shorter side) of the smallest rectangle in the bottom-left corner. Its width (longer side) is $ra$, and since its area is $10$:
+    \[
+        r a^2 = 10 \implies a^2 = \frac{10}{r}.
+    \]
+    
+    Expressing the remaining dimensions in terms of $a$ and $r$:
+    \begin{itemize}
+        \item \textbf{Top-left rectangle:} Oriented vertically with the same width $ra$ as the bottom-left rectangle, its height is $r(ra) = r^2 a$.
+        \item \textbf{Side length of the square:} From the left column, the total height of the square is $S = (r^2 + 1)a$.
+        \item \textbf{Three right-column rectangles:} These three horizontally oriented rectangles share the same width and are therefore congruent. Each has height $\frac{S}{3} = \frac{r^2 + 1}{3}a$ and width $r \cdot \frac{S}{3} = \frac{r(r^2 + 1)}{3}a$.
+    \end{itemize}
+    
+    Equating the total width and total height of the square yields:
+    \[
+        ra + \frac{r(r^2 + 1)}{3}a = (r^2 + 1)a.
+    \]
+    Dividing by $a > 0$ and multiplying through by $3$:
+    \[
+        3r + r^3 + r = 3r^2 + 3 \implies r^3 - 3r^2 + 4r - 3 = 0.
+    \]
+    Setting $u = r - 1$ reduces this to the depressed cubic $u^3 + u - 1 = 0$, which has a unique real root:
+    \[
+        u = \sqrt[3]{\frac{1}{2} + \sqrt{\frac{31}{108}}} + \sqrt[3]{\frac{1}{2} - \sqrt{\frac{31}{108}}} \approx 0.682328,
+    \]
+    giving $r = 1 + u \approx 1.682328$.
+    
+    Finally, the area of the square is:
+    \[
+        A = S^2 = (r^2 + 1)^2 a^2 = \frac{10(r^2 + 1)^2}{r} \approx \frac{10(3.830227)^2}{1.682328} \approx 87.20.
+    \]
+    Rounded to the nearest whole number, the area of the square is $87$. 
+    \[
+    \Rightarrow \bf{\underline{letter: A}}
+    \]
+\end{solution}
+
+
+\section{Day 5}
+
+Stick picking is a game for two players. The game starts with N sticks. The players take turns picking sticks from the pile. The player who picks the last stick wins. \\
+
+The fastest way to win would, of course, be to just pick all the sticks immediately, but in most cases that is not allowed. On each turn, a player may do one of the following:
+
+\begin{enumerate}
+    \item Pick exactly 1 stick; or
+    \item Pick exactly 1/p of the sticks, where p is a prime number. This is possible only when the number of sticks on the table is divisible by p.
+\end{enumerate}
+
+A number N is a winning number if the player faced with N sticks on the table can force a win, provided they do not make a mistake. \\
+
+A number N is a losing number if the player faced with N sticks on the table will lose, provided the other player does not make a mistake. \\
+
+For instance, 2 is a losing number. The player faced with 2 sticks on the table can only pick 1 stick, leaving 1 stick for the other player, who then wins. \\
+
+Consequently, 4 is a winning number. The player faced with 4 sticks on the table can pick 1/2 of the sticks, leaving the losing number 2 for the other player. \\
+
+\subsection{Challenger}
+
+How many of the whole numbers from 1 through 2026 are winning numbers?
+
+\begin{solution}
+    We claim that for all $N \ge 1$, the winning numbers are $1, 3$, and all even integers $N \ge 4$, while the losing numbers are $2$ and all odd integers $N \ge 5$. We prove this by strong induction.
+    
+    \textbf{Base cases:} $N=1$ is winning (take $1$), $N=2$ is losing (only leaves $1$), $N=3$ is winning (take $1$ to leave $2$), and $N=4$ is winning (take $\frac{1}{2}$ to leave $2$).
+    
+    \textbf{Inductive step ($N \ge 5$):}
+    \begin{itemize}
+        \item If $N$ is odd, taking $1$ leaves $N - 1 \ge 4$ (even). Taking $\frac{1}{p}$ of the pile for a prime $p \mid N$ leaves $\frac{N}{p}(p-1)$. Since $N$ is odd, $p \ge 3$ is odd, so $p-1$ is even; moreover, $\frac{N}{p}(p-1) \ge 4$ because $\frac{N}{p}(p-1)=2$ implies $p=3$ and $N=3$. Thus every move leads to an even integer $\ge 4$ (winning), making $N$ losing.
+        \item If $N \ge 6$ is even, taking $1$ leaves $N - 1 \ge 5$ (odd, losing), so $N$ is winning.
+    \end{itemize}
+    
+    From $1$ to $2026$, there are $\frac{2026}{2} = 1013$ even numbers. Excluding $2$ and including $1$ and $3$, the total number of winning numbers is
+    \[
+    (1013 - 1) + 2 = 1014. \Rightarrow \bf{\underline{letter: E}}
+    \]
+\end{solution}
+
+
+\section{Day 6}
+
+A `step number’ is a number consisting of at least 3 strictly increasing numbers with a fixed `step size'. For example, 357 is a step number with 3 steps and step size 2, and 591317 is a step number with 4 steps and step size 4 $(5|9|13|17)$.
+
+\subsection{Challenger}
+
+Determine the smallest step number that is also a palindrome.
+
+If such a number doesn’t exist, submit 0.
+
+\begin{solution}
+    Let the strictly increasing terms be $a, a+d, \dots, a+(k-1)d$ with $k \ge 3$ and $a, d \ge 1$.
+    \begin{itemize}
+        \item \textbf{3--4 digits:} Any all-1-digit split forces $a = a+(k-1)d \implies d=0$. The only remaining split is $(1,1,2)$ with terms $a, b, c$: the palindrome condition forces $c = 10b+a$, so $2b = a + (10b+a) \implies 2a+8b=0$, which is impossible.
+        \item \textbf{5 digits:} Splits $(1,1,1,1,1)$, $(1,1,1,2)$, and $(1,1,3)$ fail similarly (for $(1,1,3)$, $2b-a \le 17$ has at most 2 digits). For $(1,2,2)$ with terms $a$, $b = 10b_1+b_2$, and $c = 10c_1+c_2$, the palindrome condition requires $c_1=b_1$ and $c_2=a$, giving
+        \[
+            2(10b_1+b_2) = a + (10b_1+a) \implies a = 5b_1 + b_2.
+        \]
+    \end{itemize}
+    Since $b_1 \ge 1$ and $b_2 \ge 0$, $a$ is minimized at $b_1=1, b_2=0$, yielding $a=5$, $b=10$, and $c=15$. Thus, the smallest palindromic step number is \textbf{51015} $(5|10|15)$.
+    \[\Rightarrow \bf{\underline{letter: V}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+The step number as defined above is ascending. A descending step number is a step number with a negative step size. 1086 is a step number with 3 steps and step size negative 2 $(10|8|6)$.
+
+Determine the smallest number that is an ascending step number as well as a descending step number.
+
+If such a number doesn’t exist, submit 0.
+
+\begin{solution}
+    The digit lengths of the terms must be non-decreasing in the ascending split and non-increasing in the descending split.
+    \begin{itemize}
+        \item \textbf{3--5 digits:} No number of length 3, 4, or 5 satisfies both conditions. For 3 digits, $(1,1,1)$ cannot be both increasing and decreasing. For 4 digits, $(1,1,2)$ vs.\ $(2,1,1)$ forces the third digit $c=1$ (as $2b-a \le 17$), making $(10a+b)+d = 2c = 2$ impossible. For 5 digits, checking $(1,2,2)$ vs.\ $(2,2,1)$ yields no valid digit solutions.
+        \item \textbf{6 digits:} Matching an ascending $(1,2,3)$ split $(a \mid 10b+c \mid 100d+10e+f)$ with a descending $(2,2,2)$ split $(10a+b \mid 10c+d \mid 10e+f)$ forces $d=1$ (since $2(10b+c)-a \le 197$). The two arithmetic progression equations are
+        \[
+            2(10b+c) = a + 100 + 10e + f, \qquad 2(10c+1) = (10a+b) + (10e+f).
+        \]
+        Subtracting the second from the first eliminates $10e+f$ and simplifies to $7b - 6c + 3a = 34$.
+    \end{itemize}
+    Minimizing $a$ over valid digits with $10a+b > 10c+1 > 10e+f \ge 10$ gives $(a,b,c,d,e,f) = (5,7,5,1,4,5)$. Thus, the smallest such number is \textbf{575145}, which splits as $(5|75|145)$ with step size $+70$ and $(57|51|45)$ with step size $-6$.
+    \[\Rightarrow \bf{\underline{letter: L}}\]
+\end{solution}
+
+
+\section{Day 7}
+
+A $7 \times 7$ chessboard contains 25 partly overlapping $3 \times 3$ chessboards. We write a number in each of the 49 squares such that every $3 \times 3$ chessboard contains each of the numbers 1 through 9.
+
+\subsection{Challenger}
+
+What is the minimum possible sum of these 49 numbers?
+
+\begin{solution}
+    Larger numbers must be shared between sub-grids as much as possible. This leads to a minimum sum of 213.
+    \begin{table}[h]
+        \centering
+        \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        1 & 2 & 3 & 1 & 2 & 3 & 1 \\ \hline
+        4 & 6 & 7 & 4 & 6 & 7 & 4 \\ \hline
+        5 & 8 & 9 & 5 & 8 & 9 & 5 \\ \hline
+        1 & 2 & 3 & 1 & 2 & 3 & 1 \\ \hline
+        4 & 6 & 7 & 4 & 6 & 7 & 4 \\ \hline
+        5 & 8 & 9 & 5 & 8 & 9 & 5 \\ \hline
+        1 & 2 & 3 & 1 & 2 & 3 & 1 \\ \hline
+        \end{tabular}
+        \caption{A $7 \times 7$ grid achieving the minimum sum of $213$.}
+        \label{tab:min_sum_grid}
+    \end{table}
+    \[\Rightarrow \bf{\underline{letter: E}}\]
+\end{solution}
+
+
+\section{Day 8}
+
+Each dark cell contains, invisibly, either 1, 2, 3, or 4. These are arranged in such a way that every row and every column only contains one of each.
+
+The white cells contain the sum of the numbers in the 2, 3, or 4 adjacent dark cells.
+
+\subsection{Challenger}
+
+What number belongs at `?' ?
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{8-1.png}
+    \caption{Day 8 -- Challenger}
+    \label{fig:8-1}
+\end{figure}
+
+\begin{solution}
+    Starting to fill the black cells from the bottom right corner, the grid is filled as in Figure \ref{fig:8-1}. The `?' cell is thus equal to 10.
+    \[\Rightarrow \bf{\underline{letter: R}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{8-2.png}
+    \caption{Day 8 -- Mastermind}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+    Let $D(r,c)$ denote the value of the dark cell at row $r$ and column $c$. Since every two adjacent rows (or columns) contain $\{1,2,\dots,8\}$ exactly once, their combined sum is $36$. Consequently, all odd rows share the same 4 numbers (with sum $S_{\text{odd}}$) and all even rows share the complementary 4 numbers (with sum $S_{\text{even}} = 36 - S_{\text{odd}}$); the same holds for odd and even columns.
+
+    Summing the four white cells in any column $c$ counts each dark cell in columns $c-1$ and $c+1$ once, and each dark cell in column $c$ twice except for the boundary cell, yielding a total of $2(36) - D_{\text{edge}} = 72 - D_{\text{edge}}$. Applying this to Column 5 gives:
+    \[
+        21 + 15 + \text{?} + 21 = 72 - D(8,5) \implies \text{?} = 15 - D(8,5).
+    \]
+
+    Applying the same identity to Columns 2, 4, and 6, and Row 2 yields:
+    \[
+        D(1,2) = 72 - 69 = 3, \quad D(1,4) = 72 - 65 = 7, \quad D(1,6) = 72 - 64 = 8, \quad D(2,1) = 72 - 68 = 4.
+    \]
+    Using the white cells at $(1,3)=12$, $(1,5)=21$, and $(2,4)=16$, we deduce $D(2,3) = 2$, $D(2,5) = 6$, and $D(3,4) = 1$. Since $D(3,4) = 1$ lies in an odd row alongside $\{3,7,8\}$ from Row 1, the row sets are uniquely determined:
+    \[
+        \text{Odd rows: } \{1,3,7,8\} \ (S_{\text{odd}} = 19), \qquad \text{Even rows: } \{2,4,5,6\} \ (S_{\text{even}} = 17).
+    \]
+
+    Summing the white cells in Row 8 gives $12 + 17 + 13 + 5 = 47 = S_{\text{odd}} + 2S_{\text{even}} - D(8,1) = 53 - D(8,1)$, so $D(8,1) = 6$. Working across Row 8 using the row sets:
+    \begin{itemize}
+        \item From $(8,2)=12$: $D(7,2) + D(8,3) = 6$, uniquely forcing $D(7,2) = 1$ and $D(8,3) = 5$.
+        \item From $(8,4)=17$: $D(7,4) + D(8,5) = 12$ with $D(7,4) \in \{3,7,8\}$ and $D(8,5) \in \{2,4\}$, uniquely forcing $D(7,4) = 8$ and $D(8,5) = 4$.
+    \end{itemize}
+    Substituting $D(8,5) = 4$ into our first equation gives $\text{?} = 15 - 4 = \mathbf{11}$.
+    \[\Rightarrow \bf{\underline{letter: K}}\]
+\end{solution}
+
+
+\section{Day 9}
+
+``All even numbers larger than 3 are the sum of two prime numbers.''
+
+This conjecture has so far neither been proven nor disproven. Now consider two somewhat related assertions:
+
+``All even numbers larger than 5 are the sum of three prime numbers.''
+
+and
+
+``All odd numbers larger than 5 are the sum of three prime numbers.''
+
+Suppose these two assertions have also neither been proven nor disproven.
+
+\subsection{Challenger}
+
+How many of these assertions could simultaneously be true?
+
+\begin{itemize}
+    \item Either 3, 2, 1 or 0 – submit 3210.
+    \item Either 3, 2, or 0 – submit 320.
+    \item Either 3, 1, or 0 – submit 310.
+    \item Either 3, or 0  - submit 30.
+    \item Either 2, 1, or 0 – submit 210.
+    \item Either 2, or 0 – submit 20.
+    \item Either 1, or 0 – submit 10.
+\end{itemize}
+
+\begin{solution}
+    Let $A$, $B$, and $C$ denote the three assertions, respectively:
+    \begin{itemize}
+        \item $A$: Every even $n \ge 4$ is the sum of two primes.
+        \item $B$: Every even $n \ge 6$ is the sum of three primes.
+        \item $C$: Every odd $n \ge 7$ is the sum of three primes.
+    \end{itemize}
+    
+    First, we show $A \iff B$:
+    \begin{itemize}
+        \item ($A \implies B$) For any even $n \ge 6$, $n - 2 \ge 4$ is even. By $A$, $n - 2 = p_1 + p_2$ for some primes $p_1, p_2$, so $n = 2 + p_1 + p_2$.
+        \item ($B \implies A$) For any even $m \ge 4$, $m + 2 \ge 6$ is even. By $B$, $m + 2 = p_1 + p_2 + p_3$. Since the sum of three odd primes is odd, at least one prime must be even, i.e., $2$. Subtracting $2$ yields $m = p_2 + p_3$.
+    \end{itemize}
+    
+    Next, we show $A \implies C$: for any odd $n \ge 7$, $n - 3 \ge 4$ is even. By $A$, $n - 3 = p_1 + p_2$, so $n = 3 + p_1 + p_2$.
+    
+    Since $A$ and $B$ always share the same truth value and $A \implies C$, the only logically consistent truth assignments for $(A, B, C)$ are $(\text{T}, \text{T}, \text{T})$, $(\text{F}, \text{F}, \text{T})$, and $(\text{F}, \text{F}, \text{F})$, giving $3$, $1$, or $0$ true assertions. Thus, the answer is \textbf{310}.
+    \[\Rightarrow \bf{\underline{letter: W}}\]
+\end{solution}
+
+
+\section{Day 10}
+
+AB is the base of the partly overlapping triangles ABC and ABD. AC is parallel to BD.
+
+The area of ABC is 40. The area of ABD is 60.
+
+\subsection{Challenger}
+
+Determine the area of the overlap.
+
+Round to the nearest whole number.
+
+Submit 0 if the area is dependent on the specific shape of the triangle.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{10-1.png}
+    \caption{Day 10 -- Challenger}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+    Triangles ACB and ADB are similar, and their side length ratio is $\frac{2}{3}$. Therefore, their area ratio is $\frac{4}{9}$. Let S denote the area of a triangle.
+    \[
+    S_{\triangle AGB} = x \quad
+    \]
+    \[
+    S_{\triangle ACG} = y \Rightarrow S_{\triangle GDB} = \frac{9}{4}y
+    \]
+    \[
+    \left\{
+    \begin{aligned}
+    x + y &= 40 \\
+    x + \frac{9}{4}y &= 60
+    \end{aligned}
+    \right. \Rightarrow \frac{5}{4}y = 20 \Rightarrow y = 16 \Rightarrow x = 24
+    \]
+    \[\Rightarrow \bf{\underline{letter: I}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+The triangle ABC is the base of the partly overlapping pyramids ABCD and ABCE. AD is parallel to BE.
+
+The volume of ABCD is 40. The volume of ABCE is 60.
+
+Determine the volume of the overlap.
+
+Round to the nearest whole number.
+
+Submit 0 if the area is dependent on the specific shape of the pyramids.
+
+\begin{solution}
+    Since $AD \parallel BE$, the points $A, B, E, D$ are coplanar. Let $G$ be the intersection of $AE$ and $BD$. Because $ABCD$ and $ABCE$ share the base $\triangle ABC$, the ratio of their heights, and thus the ratio $\frac{AD}{BE}$, is $\frac{40}{60} = \frac{2}{3}$. Therefore, $\triangle AGD$ and $\triangle BGE$ are similar with side length ratio $\frac{2}{3}$ and area ratio $\frac{4}{9}$.
+
+    The pyramids $ACGD$ and $BCGE$ share the same apex $C$ and have coplanar bases $\triangle AGD$ and $\triangle BGE$, so their volume ratio equals the area ratio of their bases, $\frac{4}{9}$. Let $V$ denote the volume of a pyramid.
+    \[
+    V_{ABCG} = x
+    \]
+    \[
+    V_{ACGD} = y \Rightarrow V_{BCGE} = \frac{9}{4}y
+    \]
+    \[
+    \left\{
+    \begin{aligned}
+    x + y &= 40 \\
+    x + \frac{9}{4}y &= 60
+    \end{aligned}
+    \right. \Rightarrow \frac{5}{4}y = 20 \Rightarrow y = 16 \Rightarrow x = 24
+    \]
+    \[\Rightarrow \bf{\underline{letter: O}}\]
+\end{solution}
+
+
+\section{Day 11}
+
+The symbol x* represents a positive whole number x written backwards.
+
+For example: 183* = 381, and 180* gives 81.
+
+\subsection{Challenger}
+
+How many positive whole numbers N exist such that N - N*= 11122026?
+
+\begin{solution} N and N* share the same digit sums.
+    \[
+    \forall N \in \mathbb{N}: N-N^* \equiv 0 \pmod{9}
+    \]
+    \[
+    11122026 \equiv 6 \pmod 9 \Rightarrow \text{Not possible}
+    \]
+    \[\Rightarrow \bf{\underline{letter: L}}\]
+\end{solution}
+
+
+\section{Day 12}
+
+Stick picking is a game for two players. The game starts with N sticks. The players take turns picking sticks from the pile. The player who picks the last stick wins.
+
+The fastest way to win would, of course, be to just pick all the sticks immediately, but in most cases that is not allowed. On each turn, a player may do one of the following:
+
+\begin{itemize}
+    \item Pick exactly 1 stick;
+    \item Pick exactly 5 sticks; or
+    \item Pick exactly one third of the sticks, which is possible only when the number of sticks on the table is divisible by 3.
+\end{itemize}
+
+A number N is a winning number if the player faced with N sticks on the table can force a win, provided they do not make a mistake.
+
+A number N is a losing number if the player faced with N sticks on the table will lose, provided the other player does not make a mistake.
+
+For instance, 2 is a losing number. The player confronted with 2 sticks on the table can only pick 1 stick, leaving 1 stick for the other player, who then wins.
+
+Consequently, 3 is a winning number. The player faced with 3 sticks on the table can pick 1 stick, leaving the losing number 2 for the other player.
+
+\subsection{Challenger}
+
+Select the smallest losing number from the following list: 21, 210, 321, 432, 543, 654, 765, 876, 987, 1098, 2026.
+
+\begin{solution}
+    Let $W$ denote a winning position and $L$ denote a losing position (with $N = 0$ being $L$), and let $v_3(N)$ be the exponent of the highest power of $3$ dividing $N$. We claim that:
+    \begin{enumerate}
+        \item Every odd integer $N \ge 1$ is $W$.
+        \item Every even integer $N > 0$ is $L$ if and only if $v_3(N)$ is even.
+    \end{enumerate}
+    
+    We prove both statements simultaneously by strong induction on $N$. For the base cases $N \le 5$: $1 \to 0$ ($W$), $2 \to 1$ only ($L$, $v_3(2) = 0$), $3 \to 2$ ($W$), $4 \to 3$ only ($L$, $v_3(4) = 0$), and $5 \to 0$ ($W$).
+    
+    Now assume both statements hold for all positive integers strictly less than $N \ge 6$:
+    \begin{itemize}
+        \item \textbf{If $N$ is odd:} Both $N - 1$ and $N - 5$ are positive even integers strictly less than $N$, and $(N - 1) - (N - 5) = 4$ is not divisible by $3$. Hence at least one of them is not divisible by $3$ (so its $3$-adic valuation is $0$, which is even) and is therefore $L$ by the inductive hypothesis. Thus $N$ is $W$.
+        \item \textbf{If $N$ is even:} Both $N - 1$ and $N - 5$ are positive odd integers strictly less than $N$, so both are $W$ by the inductive hypothesis. If $3 \nmid N$, no other move is legal, so $N$ is $L$ (and $v_3(N) = 0$ is even). If $3 \mid N$, the only remaining legal move is $N \to \frac{2}{3}N$, which is a positive even integer satisfying
+        \[
+            v_3\!\left(\frac{2}{3}N\right) = v_3(N) - 1.
+        \]
+        By the inductive hypothesis, $\frac{2}{3}N$ is $L$ if and only if $v_3(N) - 1$ is even—that is, $v_3(N)$ is odd. Therefore, $N$ is $W$ when $v_3(N)$ is odd and $L$ when $v_3(N)$ is even.
+    \end{itemize}
+    
+    Applying this characterization to the list, all odd numbers ($21, 321, 543, 765, 987$) are $W$. Checking the even candidates in ascending order:
+    \begin{align*}
+        210  &= 3^1 \cdot 70  &&\implies v_3(210)  = 1 \quad (W), \\
+        432  &= 3^3 \cdot 16  &&\implies v_3(432)  = 3 \quad (W), \\
+        654  &= 3^1 \cdot 218 &&\implies v_3(654)  = 1 \quad (W), \\
+        876  &= 3^1 \cdot 292 &&\implies v_3(876)  = 1 \quad (W), \\
+        1098 &= 3^2 \cdot 122 &&\implies v_3(1098) = 2 \quad (L).
+    \end{align*}
+    Thus, the smallest losing number in the list is $\mathbf{1098}$.
+    \[\Rightarrow \bf{\underline{letter: L}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+How many of the whole numbers from 1 through 2026 are losing numbers?
+
+\begin{solution}
+    By the characterization above, a number $N \in \{1, \dots, 2026\}$ is a losing number if and only if $N$ is even and $v_3(N)$ is even. Writing $N = 2k$, we have $k \in \{1, \dots, 1013\}$ and $v_3(2k) = v_3(k)$ since $\gcd(2, 3) = 1$.
+    
+    The number of integers $k \in \{1, \dots, 1013\}$ divisible by $3^m$ is $\left\lfloor 1013 / 3^m \right\rfloor$, so the number of integers with exact valuation $v_3(k) = 2j$ is
+    \[
+        \left\lfloor \frac{1013}{3^{2j}} \right\rfloor - \left\lfloor \frac{1013}{3^{2j+1}} \right\rfloor.
+    \]
+    Since $3^6 = 729 \le 1013 < 2187 = 3^7$, summing over $j = 0, 1, 2, 3$ gives:
+    \begin{align*}
+        \sum_{j=0}^{3} \left(\left\lfloor \frac{1013}{3^{2j}} \right\rfloor - \left\lfloor \frac{1013}{3^{2j+1}} \right\rfloor\right)
+        &= (1013 - 337) + (112 - 37) + (12 - 4) + (1 - 0) \\
+        &= 676 + 75 + 8 + 1 \\
+        &= 760.
+    \end{align*}
+    Therefore, there are $\mathbf{760}$ losing numbers from $1$ through $2026$.
+    \[\Rightarrow \bf{\underline{letter: N}}\]
+\end{solution}
+
+
+\section{Day 13}
+
+\subsection{Challenger}
+
+How many of the whole numbers from 1 through 900,000 are divisible by exactly two of the numbers 8, 9, and 10, but not by all three?
+
+\begin{solution}
+    Let $A$, $B$, and $C$ be the sets of integers in $\{1, \dots, 900{,}000\}$ divisible by $8$, $9$, and $10$, respectively. Using least common multiples:
+    \begin{align*}
+    |A \cap B| &= \frac{900{,}000}{\operatorname{lcm}(8, 9)} = \frac{900{,}000}{72} = 12{,}500, \\
+    |A \cap C| &= \frac{900{,}000}{\operatorname{lcm}(8, 10)} = \frac{900{,}000}{40} = 22{,}500, \\
+    |B \cap C| &= \frac{900{,}000}{\operatorname{lcm}(9, 10)} = \frac{900{,}000}{90} = 10{,}000, \\
+    |A \cap B \cap C| &= \frac{900{,}000}{\operatorname{lcm}(8, 9, 10)} = \frac{900{,}000}{360} = 2{,}500.
+    \end{align*}
+    The number of integers divisible by exactly two of $8, 9,$ and $10$ is therefore
+    \[
+    (|A \cap B| + |A \cap C| + |B \cap C|) - 3|A \cap B \cap C| = (12{,}500 + 22{,}500 + 10{,}000) - 3(2{,}500) = 37{,}500.
+    \]
+    \[\Rightarrow \bf{\underline{letter: C}}\]
+\end{solution}
+
+
+\section{Day 14}
+
+Six snails are each sitting at a vertex of a regular hexagon ABCDEF with a side length of 360 metres.
+
+Snail A is in love with snail B. All snail A wants is to reach snail B, so it continuously moves directly towards B.
+
+Snail B is also in love. If B were in love with A, they would meet after travelling 180 metres each. Unfortunately, B is in love with C and continuously moves directly towards C.
+
+Likewise, C is in love with D, D with E, E with F, and F with A.
+
+All six snails move at the same speed. At some point, they meet at the centre, where a chaotic scene of passion and disappointment will ensue. If they were smart, all six would simply move straight towards the centre. But love impairs their judgement. They continuously head straight towards the one they love.
+
+\subsection{Challenger}
+
+How many metres has each snail travelled when they reach the centre?
+
+Round to the nearest whole number.
+
+\begin{solution}
+    By symmetry, at every instant the six snails form a shrinking, rotating regular hexagon centred at the same point $O$. Because a regular hexagon is made of six equilateral triangles, the distance from each snail to the centre $O$ is always equal to the current side length, and the angle between a snail's heading (along the side toward the next snail) and the straight line to the centre is always $60^\circ$.\\
+
+    Let $v$ be the constant speed of each snail. The component of each snail's velocity directed straight toward $O$ is $v_{\text{radial}} = v \cos(60^\circ) = \frac{v}{2}$. Therefore, by the time each snail reaches the center, it will have traveled 720 meters. 
+    \[\Rightarrow \bf{\underline{letter: A}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+Not six lovesick snails, but eight lovesick drones.
+
+They are positioned at the eight vertices of a cube ABCDEFGH with side length 360 metres.
+
+A, B, C, and D form the bottom face of the cube.
+
+On the top face, E is directly above C, F is directly above D, G is directly above A, and H is directly above B.
+
+\begin{itemize}
+    \item A is in love with H.
+    \item B is in love with E.
+    \item C is in love with F.
+    \item D is in love with G.
+    \item E is in love with D.
+    \item F is in love with A.
+    \item G is in love with B.
+    \item H is in love with C.
+\end{itemize}
+
+Each drone continuously flies directly towards the drone it is in love with. They all meet at the centre of the cube.
+
+How many metres has each drone travelled when they reach the centre?
+
+Round to the nearest whole number.
+
+\begin{solution}
+    Place the cube centred at the origin with half-side length $a = 180\text{ m}$ and vertices at $(\pm a, \pm a, \pm a)$:
+    \begin{align*}
+        A &= (-a,-a,-a), & B &= (a,-a,-a), & C &= (a,a,-a), & D &= (-a,a,-a), \\
+        E &= (a,a,a), & F &= (-a,a,a), & G &= (-a,-a,a), & H &= (a,-a,a).
+    \end{align*}
+
+    Following the pursuit directions decouples the eight drones into two independent, symmetric 4-cycles:
+    \[
+        A \to H \to C \to F \to A \qquad \text{and} \qquad B \to E \to D \to G \to B.
+    \]
+    Focus on the cycle $A \to H \to C \to F \to A$. The $90^\circ$ rotoreflection $(x, y, z) \mapsto (-y, x, -z)$ maps $A \mapsto H \mapsto C \mapsto F \mapsto A$. Since this isometry commutes with the pursuit dynamics, it holds at every instant $t$. Thus, if $A(t) = (x, y, z)$, then $H(t) = (-y, x, -z)$, and the displacement vector from $A$ to $H$ is
+    \[
+        H - A = (-x - y,\; x - y,\; -2z).
+    \]
+    Introducing the cylindrical radius $r = \sqrt{x^2 + y^2}$, the distance between $A$ and $H$ is
+    \[
+        |H - A| = \sqrt{(-x-y)^2 + (x-y)^2 + (-2z)^2} = \sqrt{2r^2 + 4z^2}.
+    \]
+
+    Setting the constant speed of each drone to $v = 1$ (so that elapsed time equals distance travelled), the equations of motion for $A$ are
+    \[
+        \dot{x} = \frac{-x-y}{\sqrt{2r^2 + 4z^2}}, \qquad \dot{y} = \frac{x-y}{\sqrt{2r^2 + 4z^2}}, \qquad \dot{z} = \frac{-2z}{\sqrt{2r^2 + 4z^2}}.
+    \]
+    Using $r\dot{r} = x\dot{x} + y\dot{y}$, this reduces to
+    \[
+        \dot{r} = \frac{-r}{\sqrt{2r^2 + 4z^2}}, \qquad \dot{z} = \frac{-2z}{\sqrt{2r^2 + 4z^2}}.
+    \]
+    Dividing the two equations eliminates time:
+    \[
+        \frac{dz}{dr} = \frac{2z}{r} \implies z = k r^2.
+    \]
+    From the initial position $A(0) = (-a, -a, -a)$, we have $r_0 = a\sqrt{2}$ and $z_0 = -a$, which gives $k = -\frac{1}{2a}$ and hence $z = -\frac{r^2}{2a}$. Substituting $z^2 = \frac{r^4}{4a^2}$ back into the equation for $\dot{r}$ yields
+    \[
+        \dot{r} = \frac{-r}{\sqrt{2r^2 + r^4/a^2}} = \frac{-1}{\sqrt{2 + r^2/a^2}}.
+    \]
+
+    Integrating from $r = a\sqrt{2}$ to $r = 0$ with the substitution $u = r/a$, the total distance travelled by each drone is
+    \begin{align*}
+        D &= \int_0^{a\sqrt{2}} \sqrt{2 + \frac{r^2}{a^2}}\,dr = a \int_0^{\sqrt{2}} \sqrt{2 + u^2}\,du \\
+          &= a \left[ \frac{u}{2}\sqrt{u^2 + 2} + \ln\left(u + \sqrt{u^2 + 2}\right) \right]_0^{\sqrt{2}} \\
+          &= a\left(\sqrt{2} + \ln\left(1 + \sqrt{2}\right)\right).
+    \end{align*}
+    With $a = 180\text{ m}$, this evaluates to $D \approx 413.21\text{ m}$. Rounded to the nearest whole number, each drone travels $413$ metres.
+    \[\Rightarrow \bf{\underline{letter: C}}\]
+\end{solution}
+
+
+\section{Day 15}
+
+ABCD is a quadrangle with area 360.
+
+\begin{itemize}
+    \item E is on AD such that |ED| = 2 |AE|.
+    \item F is on BA such that |FA| = 2 |BF|.
+    \item G is on CB such that |GB| = 2 |CG|.
+    \item H is on DC such that |HC| = 2 |DH|.
+\end{itemize}
+
+\subsection{Challenger}
+
+Determine the area of the quadrangle EFGH.
+
+Submit 0 if the area is dependent on the specific shape of the quadrangle.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{15.png}
+    \caption{Day 15 -- Challenger}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution} Connect B to D. Let S denote the area.
+    \[\frac{AF}{AB}=\frac{2}{3}, \; \frac{AE}{AD}=\frac{1}{3} \Rightarrow S_{\triangle AFE} = \frac{2}{9} S_{\triangle ABD} \]
+    \[
+    \text{Similarly: } S_{\triangle CGH} = \frac{2}{9} S_{\triangle CBD} \Rightarrow S_{\triangle AFE} + S_{\triangle CGH} = \frac{2}{9} S_{ABCD}
+    \]
+    \[
+    \text{Similarly: } S_{\triangle BFG} + S_{\triangle DEH} = \frac{2}{9} S_{ABCD} \Rightarrow S_{FGHE} = \frac{5}{9} S_{ABCD} = 200
+    \]
+    \[\Rightarrow \bf{\underline{letter: R}}\]
+\end{solution}
+
+
+\section{Day 16}
+
+A machine generates an endless sequence of numbers. Starting with 0, 0, and 1, every next number is the sum of the previous three, so: 0, 0, 1, 1, 2, 4, 7, 13, etc.
+
+At random moments the machine stops. Players can bet on the number then shown in three different ways:
+
+\begin{itemize}
+    \item Bet on 3 – The machine pays out three times the bet if the number shown is divisible by 3.
+    \item Bet on 4 – The machine pays out four times the bet if the number shown is divisible by 4.
+    \item Bet on 7 – The machine pays out seven times the bet if the number shown is divisible by 7.
+\end{itemize}
+
+\subsection{Challenger}
+
+If you bet a total of 5,460 chips across many different bets, using the most promising strategy, what is your expected total payout?
+
+\begin{solution}
+    Let $\{T_n\}_{n \ge 1}$ denote the Tribonacci sequence defined by $T_1 = 0$, $T_2 = 0$, $T_3 = 1$, and
+    \[
+        T_n = T_{n-1} + T_{n-2} + T_{n-3} \quad \text{for } n \ge 4.
+    \]
+
+    Fix any integer $m \ge 2$ and define the state vector at step $n$ as the triple of consecutive residues
+    \[
+        s_n = (T_n, T_{n+1}, T_{n+2}) \bmod m \in (\mathbb{Z}/m\mathbb{Z})^3.
+    \]
+    The recurrence induces a deterministic transition map $F \colon (\mathbb{Z}/m\mathbb{Z})^3 \to (\mathbb{Z}/m\mathbb{Z})^3$ given by
+    \[
+        F(a, b, c) = \bigl(b,\; c,\; (a + b + c) \bmod m\bigr).
+    \]
+    Since $(\mathbb{Z}/m\mathbb{Z})^3$ has only $m^3$ elements, the pigeonhole principle guarantees that some state repeats: $s_j = s_k$ for some $1 \le j < k$. Moreover, $F$ is invertible over $\mathbb{Z}/m\mathbb{Z}$ with inverse
+    \[
+        F^{-1}(x, y, z) = \bigl((z - x - y) \bmod m,\; x,\; y\bigr),
+    \]
+    (equivalently, its companion matrix has determinant $1$, so it lies in $\mathrm{GL}_3(\mathbb{Z}/m\mathbb{Z})$). Applying $F^{-1}$ repeatedly $j-1$ times to $s_j = s_k$ yields $s_1 = s_{1 + k - j}$. Thus there is no pre-period: $F$ is a permutation of $(\mathbb{Z}/m\mathbb{Z})^3$ whose orbits are disjoint, purely periodic cycles. In particular, the probability that a randomly selected term is divisible by $m$ equals the fraction of zeros in one full period of $T_n \bmod m$.
+
+    \begin{itemize}
+        \item \textbf{Modulo $3$:} Computing terms until the initial triple $(0, 0, 1)$ recurs gives a period of length $13$:
+        \[
+            0, 0, 1, 1, 2, 1, 1, 1, 0, 2, 0, 2, 1.
+        \]
+        This period contains $4$ zeros, so $\mathbb{P}(3 \mid T_n) = \frac{4}{13}$ and the expected payout per chip is $3 \cdot \frac{4}{13} = \frac{12}{13}$.
+
+        \item \textbf{Modulo $4$:} The sequence repeats with period $8$:
+        \[
+            0, 0, 1, 1, 2, 0, 3, 1.
+        \]
+        This period contains $3$ zeros, so $\mathbb{P}(4 \mid T_n) = \frac{3}{8}$ and the expected payout per chip is $4 \cdot \frac{3}{8} = \frac{3}{2}$.
+
+        \item \textbf{Modulo $7$:} The first $16$ terms are
+        \[
+            0, 0, 1, 1, 2, 4, 0, 6, 3, 2, 4, 2, 1, 0, 3, 4,
+        \]
+        which contain $4$ zeros. The next three terms are $0, 0, 4 \pmod 7$, so $s_{17} = 4 s_1 \pmod 7$. By linearity of $F$, the subsequent two $16$-term blocks are scaled by $4$ and $4^2 \equiv 2 \pmod 7$, respectively, and $s_{49} = 4^3 s_1 \equiv s_1 \pmod 7$. Because $\gcd(4, 7) = 1$, scaling preserves zero entries. Hence the full period has length $48$ with $3 \times 4 = 12$ zeros, giving $\mathbb{P}(7 \mid T_n) = \frac{12}{48} = \frac{1}{4}$ and an expected payout per chip of $7 \cdot \frac{1}{4} = \frac{7}{4}$.
+    \end{itemize}
+
+    Summarizing the three bets for a total wager of $5{,}460$ chips:
+    \begin{center}
+        \begin{tabular}{lccc}
+            \toprule
+            Bet & Period & Win Probability & Expected Payout / Chip \\
+            \midrule
+            Bet on $3$ & $13$ & $4/13$ & $12/13 \approx 0.923$ \\
+            Bet on $4$ & $8$  & $3/8$  & $3/2 = 1.500$  \\
+            Bet on $7$ & $48$ & $1/4$  & $7/4 = 1.750$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    By linearity of expectation, the optimal strategy is to place all $5{,}460$ chips on \textbf{Bet on $7$}, yielding an expected total payout of
+    \[
+        5{,}460 \times \frac{7}{4} = \mathbf{9{,}555}\text{ chips}.
+    \]
+    \[\Rightarrow \bf{\underline{letter: S}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+Harold claims that if the sequence doesn’t start with 0, 0, 1, but with some other combination of three non-negative whole numbers, then two of these three bets will have zero chance of paying out.
+
+\begin{itemize}
+    \item If you believe Harold is correct, find the smallest three non-negative whole numbers for which this is indeed the case (‘smallest’ refers to the sum of the three numbers). Determine the sixth number in the sequence that starts with these three numbers, and submit it as your answer.
+    \item If you believe Harold is wrong, submit 0 as your answer.
+\end{itemize}
+
+\begin{solution}
+    By the pure periodicity established above, a bet on $m$ has zero chance of paying out if and only if the starting triple $(T_1, T_2, T_3) \bmod m$ belongs to a cycle in $(\mathbb{Z}/m\mathbb{Z})^3$ that contains no $0$ entry. We classify all zero-free cycles modulo $3$, $4$, and $7$.
+
+    \begin{itemize}
+        \item \textbf{Modulo $3$ (none):} The $3^3 = 27$ states in $(\mathbb{Z}/3\mathbb{Z})^3$ partition into the trivial cycle $(0)$ of length $1$, the $13$-cycle generated by $(0, 0, 1)$, and its scalar multiple generated by $(0, 0, 2)$ (which is disjoint from the former since $(0, 0, 2)$ never appears in the $(0, 0, 1)$ cycle). Because $1 + 13 + 13 = 27$ and every cycle contains $0$, \textbf{Bet on $3$ can never have zero payout probability}.
+
+        \item \textbf{Modulo $4$ (all odd, or all $\equiv 2 \pmod 4$):} First reduce modulo $2$. The $2^3 = 8$ states in $(\mathbb{Z}/2\mathbb{Z})^3$ partition into four cycles: $(0)$ of length $1$, $(1)$ of length $1$, $(0, 1)$ of length $2$, and $(0, 0, 1, 1)$ of length $4$. Lifting each back to $\mathbb{Z}/4\mathbb{Z}$:
+        \begin{enumerate}
+            \item \emph{Lifts of $(1)$:} All three starting numbers are odd. Since the sum of three odd integers is odd, every term remains odd and is never divisible by $4$. (These $8$ triples form the two zero-free $4$-cycles $(1, 1, 1, 3)$ and $(1, 3, 3, 3)$.)
+            \item \emph{Lifts of $(0)$:} Every term is even; writing $T_n = 2 u_n$, avoiding $0 \pmod 4$ requires $u_n \equiv 1 \pmod 2$ for all $n$, which uniquely yields the fixed point $(2, 2, 2) \pmod 4$.
+            \item \emph{Lifts of $(0, 1)$ and $(0, 0, 1, 1)$:} Avoiding $0 \pmod 4$ forces every even term to be $2 \pmod 4$. In a lift of $(0, 1)$, any triple $(2, a, 2)$ with $a$ odd produces $2 + a + 2 \equiv a \pmod 4$, followed by $a + 2 + a = 2a + 2 \equiv 0 \pmod 4$. In a lift of $(0, 0, 1, 1)$, any triple $(2, 2, a)$ with $a$ odd produces $2 + 2 + a \equiv a \pmod 4$, followed by $2 + a + a = 2 + 2a \equiv 0 \pmod 4$.
+        \end{enumerate}
+        Thus a starting triple avoids multiples of $4$ if and only if all three entries are odd, or all three are congruent to $2 \pmod 4$.
+
+        \item \textbf{Modulo $7$ (one $6$-cycle):} Set $T_n \equiv 3^n w_n \pmod 7$. Since $\gcd(3, 7) = 1$, we have $T_n \equiv 0 \iff w_n \equiv 0 \pmod 7$. Substituting into $T_{n+3} = T_{n+2} + T_{n+1} + T_n$ and dividing by $3^n$ gives
+        \[
+            27 w_{n+3} \equiv 9 w_{n+2} + 3 w_{n+1} + w_n \pmod 7 \iff w_{n+3} + 2 w_{n+2} + 3 w_{n+1} + w_n \equiv 0 \pmod 7.
+        \]
+        Over $\mathbb{F}_7$, the characteristic polynomial factors as
+        \[
+            x^3 + 2x^2 + 3x + 1 \equiv (x - 1)(x^2 - 4x - 1) \pmod 7.
+        \]
+        Since $1^2 - 4(1) - 1 \equiv 3 \not\equiv 0 \pmod 7$, the two factors are coprime, so every solution decomposes uniquely as $w_n \equiv c + v_n \pmod 7$, where $c \in \mathbb{F}_7$ is constant and $v_{n+2} \equiv 4 v_{n+1} + v_n \pmod 7$.
+        \begin{itemize}
+            \item If $v_n \equiv 0$ identically, then $T_n \equiv c \cdot 3^n \pmod 7$. For $c = 0$ this is the trivial cycle $(0)$; for $c \in \mathbb{F}_7^\times$, because $3$ is a primitive root modulo $7$, all six nonzero multiples form a single zero-free cycle of length $6$:
+            \[
+                (1, 3, 2, 6, 4, 5).
+            \]
+            \item If $v_n \not\equiv 0$, let $v$ be the sequence starting from $(0, 1)$:
+            \[
+                0, 1, 4, 3, 2, 4, 4, 6, 0, 6, 3, 4, 5, 3, 3, 1 \quad (\text{period } 16).
+            \]
+            Its consecutive pairs starting with $0$ are $(0, 1)$ and $(0, 6)$, so the scaled cycles $v$, $2v$, and $3v$ contain pairwise disjoint zero-leading pairs—namely $\{(0,1),(0,6)\}$, $\{(0,2),(0,5)\}$, and $\{(0,3),(0,4)\}$—and hence partition all $3 \times 16 = 48 = 7^2 - 1$ nonzero states of $\mathbb{F}_7^2$. Because $v$ attains every residue in $\mathbb{F}_7$, each nonzero multiple $kv$ ($k \in \{1, 2, 3\}$) also attains every residue in $\mathbb{F}_7$. In particular, $v_n \equiv -c \pmod 7$ for some $n$, forcing $w_n \equiv 0$ and thus $T_n \equiv 0 \pmod 7$.
+        \end{itemize}
+        Therefore, a starting triple avoids multiples of $7$ if and only if it is a consecutive triple of the cyclic sequence $(1, 3, 2, 6, 4, 5) \pmod 7$.
+    \end{itemize}
+
+    To make two bets have zero chance of paying out, $(T_1, T_2, T_3)$ must simultaneously avoid multiples of $4$ and multiples of $7$. We check the two admissible parity cases modulo $4$:
+    \begin{itemize}
+        \item \emph{All three $\equiv 2 \pmod 4$:} Any three consecutive residues of $(1, 3, 2, 6, 4, 5)$ are distinct modulo $7$, so the three numbers must be distinct non-negative integers congruent to $2 \pmod 4$. Their sum is therefore at least $2 + 6 + 10 = 18$ (attained by $(10, 2, 6)$).
+        \item \emph{All three odd:} Any even residue in $\{2, 4, 6\} \pmod 7$ must be shifted by at least $+7$ to become odd ($2 \mapsto 9$, $4 \mapsto 11$, $6 \mapsto 13$). Among the six consecutive triples of $(1, 3, 2, 6, 4, 5)$, only $(5, 1, 3)$ consists entirely of odd numbers, giving sum $5 + 1 + 3 = 9$. Every other consecutive triple contains at least one even residue from $\{2, 4, 6\}$ (which lifts to at least $9$) alongside two distinct positive odd integers (at least $1$ and $3$), forcing a sum of at least $9 + 1 + 3 = 13$ (attained by $(1, 3, 9)$).
+    \end{itemize}
+    Hence Harold is \textbf{correct}, and the unique smallest non-negative starting triple is $(5, 1, 3)$ with sum $9$.
+
+    Starting from $(T_1, T_2, T_3) = (5, 1, 3)$:
+    \[
+        T_4 = 5 + 1 + 3 = 9, \qquad T_5 = 1 + 3 + 9 = 13, \qquad T_6 = 3 + 9 + 13 = 25.
+    \]
+    The sixth number in the sequence is $\mathbf{25}$.
+    \[\Rightarrow \bf{\underline{letter: E}}\]
+\end{solution}
+
+
+\section{Day 17}
+
+There are two types of fish living in a lake: predators and prey. Every day, each predator eats exactly one prey, provided enough prey are available.
+
+A predator that does not eat, dies. A predator that does eat produces one offspring, so there is one additional predator the next day.
+
+Any prey that survives the day also produces one offspring, so there is one additional prey the next day.
+
+On the first day, there are 5 predators and 2026 prey.
+
+\subsection{Challenger}
+
+On which day will the last prey fish be eaten?
+
+Answer 0 if the prey never go extinct.
+
+\begin{solution}
+    Let $P_d$ and $Q_d$ denote the number of predators and prey, respectively, at the start of day $d$, with $P_1 = 5$ and $Q_1 = 2026$.
+    
+    As long as $Q_d > P_d$, every predator eats one prey and produces one offspring, while the remaining $Q_d - P_d$ prey survive and each produces one offspring. This yields the recurrence relations
+    \[
+        P_{d+1} = 2P_d, \qquad Q_{d+1} = 2(Q_d - P_d).
+    \]
+    Consider the prey-to-predator ratio $r_d = Q_d / P_d$. Whenever $r_d > 1$, the ratio evolves as
+    \[
+        r_{d+1} = \frac{Q_{d+1}}{P_{d+1}} = \frac{2(Q_d - P_d)}{2P_d} = \frac{Q_d}{P_d} - 1 = r_d - 1.
+    \]
+    Starting from $r_1 = \frac{2026}{5} = 405.2$, it follows by induction that
+    \[
+        r_d = r_1 - (d - 1) = 406.2 - d
+    \]
+    for every day $d$ up to and including the day the prey go extinct.
+    
+    All remaining prey are eaten on the first day $d$ for which $Q_d \le P_d$, or equivalently $r_d \le 1$:
+    \[
+        406.2 - d \le 1 \iff d \ge 405.2.
+    \]
+    Since $d$ must be an integer, we have $r_{405} = 1.2 > 1$ (so prey survive day $405$) and $r_{406} = 0.2 \le 1$ (so all remaining prey are eaten on day $406$).
+    
+    Therefore, the last prey fish will be eaten on day \textbf{406}.
+    \[\Rightarrow \bf{\underline{letter: D}}\]
+\end{solution}
+
+
+\section{Day 18}
+
+Consider three identical isosceles triangles. Their bases are on a line AB, neighbouring triangles touch on the corners. Each triangle has an area of 360.
+
+C is the top of the right most triangle. Line AC slices the peak off the middle triangle.
+
+\subsection{Challenger}
+
+Determine the area of this sliced off peak. Round to the nearest whole number.
+
+Submit 0 if the area is dependent on the specific shape of the triangles.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{18.png}
+    \caption{Day 18}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+    Let each triangle have base $b$ and height $h$ (so $\frac{1}{2}bh = 360$). Placing the bases along the $x$-axis with $A(0,0)$ gives the middle peak $P\left(\frac{3b}{2}, h\right)$ and $C\left(\frac{5b}{2}, h\right)$. Line $AC$ has equation $y = \frac{2h}{5b}x$.
+    
+    Intersecting $AC$ with the left side $y = \frac{2h}{b}(x - b)$ and right side $y = -\frac{2h}{b}(x - 2b)$ of the middle triangle yields:
+    \[
+    x_D = \frac{5}{4}b, \quad y_D = \frac{1}{2}h \qquad \text{and} \qquad x_E = \frac{5}{3}b, \quad y_E = \frac{2}{3}h.
+    \]
+    The fractional distances from $P$ along the two sides are therefore $k_1 = 1 - \frac{1}{2} = \frac{1}{2}$ and $k_2 = 1 - \frac{2}{3} = \frac{1}{3}$, independent of $b$ and $h$. Since $\triangle PDE$ shares the apex angle at $P$, its area is
+    \[
+    \text{Area}(\triangle PDE) = k_1 k_2 \cdot 360 = \frac{1}{2} \cdot \frac{1}{3} \cdot 360 = \mathbf{60}.
+    \]
+    \[\Rightarrow \bf{\underline{letter: R}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+It turns out that the figure does not represent triangles, but rather the side view of three cones placed adjacent to one another, each with a circle at its base. Each cone has a volume of 360.
+
+Instead of a line, AC represents a plane that slices the peak off the middle cone.
+
+Determine the volume of this sliced off peak. Round to the nearest whole number. Submit 0 if the volume is dependent on the specific shape of the cones.
+
+\begin{solution}
+    Let each cone have base radius $R$ and height $h$, so $V_{\text{cone}} = \frac{1}{3}\pi R^2 h = 360$. By affine scaling $(x,y,z) \mapsto (x/R, y/R, z/h)$, the volume ratio is independent of $R$ and $h$.
+    
+    The sliced-off peak is an oblique elliptical cone with apex $P(3R, 0, h)$, elliptical base of semi-axes $a$ and $b_{\text{ell}}$, and perpendicular height $d$ from $P$ to plane $AC$. In the $xz$-plane, the endpoints of the major axis ($2a$) are $D\left(\frac{5}{2}R, 0, \frac{1}{2}h\right)$ and $E\left(\frac{10}{3}R, 0, \frac{2}{3}h\right)$. Since $\triangle PDE$ has base $2a$ and altitude $d$, its area from the 2D result gives:
+    \[
+    a \cdot d = \text{Area}(\triangle PDE) = \frac{1}{6}(Rh).
+    \]
+    The center of the ellipse is the midpoint $M\left(\frac{35}{12}R, 0, \frac{7}{12}h\right)$. At height $z_M = \frac{7}{12}h$, the cone's horizontal cross-section is a circle centered at $(3R,0)$ of radius $r_M = R\left(1 - \frac{7}{12}\right) = \frac{5}{12}R$. The semi-minor axis is the half-chord at $x_M = \frac{35}{12}R$:
+    \[
+    b_{\text{ell}} = \sqrt{r_M^2 - (x_M - 3R)^2} = \sqrt{\left(\frac{5}{12}R\right)^2 - \left(-\frac{1}{12}R\right)^2} = \frac{R}{\sqrt{6}}.
+    \]
+    Thus, the volume of the sliced-off peak is
+    \[
+    V_{\text{peak}} = \frac{1}{3}\pi (a \cdot d)\, b_{\text{ell}} = \frac{1}{3}\pi \left(\frac{Rh}{6}\right)\left(\frac{R}{\sqrt{6}}\right) = \frac{1}{6\sqrt{6}} V_{\text{cone}} = 10\sqrt{6} \approx 24.49,
+    \]
+    which rounds to $\mathbf{24}$.
+    \[\Rightarrow \bf{\underline{letter: M}}\]
+\end{solution}
+
+
+\section{Day 19}
+
+A rectangular box contains two identical sized balls separated by a slanting plane-shaped partitioning. The figure shows the side view; not in scale.
+
+Both balls touch 5 sides of the box and the partitioning.
+
+The radius of the balls is 6. The volume of the box is 3600.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{19.png}
+    \caption{Day 19}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Challenger}
+
+Determine the area of the partitioning. Round to the nearest whole number.
+
+\begin{solution}
+    Since each ball of radius $r = 6$ touches 5 faces of the box, the box has height $H = 2r = 12$ and depth $W = 2r = 12$. From the volume $V = 3600$, its length is
+    \[
+        L = \frac{3600}{12 \times 12} = 25.
+    \]
+    In the side view, the centers of the two circles are separated horizontally by $d = L - 2r = 13$. By symmetry, the partitioning is a common internal tangent passing through the midpoint $M$ between the two centers, so the distance from each center to $M$ is $d/2 = 6.5$.
+
+    Letting $\theta$ be the angle the partitioning makes with the horizontal, the right triangle formed by a circle's center, its point of tangency, and $M$ yields
+    \[
+        \sin\theta = \frac{r}{d/2} = \frac{6}{6.5} = \frac{12}{13}.
+    \]
+    The length of the partitioning spanning the height $H = 12$ is therefore $s = H / \sin\theta = 13$. Since it spans the full depth $W = 12$, its area is
+    \[
+        A = s \cdot W = 13 \times 12 = 156.
+    \]
+    \[\Rightarrow \bf{\underline{letter: I}}\]
+\end{solution}
+
+
+\section{Day 20}
+
+We define a positive whole number N as well-sorted when for every m the number formed by the first m digits of N is divisible by m. For instance 987654 is well-sorted, since 9 is divisible by 1, 98 is divisible by 2, etc. 987654 also happens to be the largest well-sorted six-digit number.
+
+\subsection{Challenger}
+
+Determine the smallest well-sorted six-digit number that consists of 6 different digits.
+
+\begin{solution}
+    Let the number be $\overline{d_1 d_2 d_3 d_4 d_5 d_6}$. Minimizing each digit greedily from left to right using divisibility rules:
+    \begin{itemize}
+        \item $d_1 = 1$ (smallest non-zero digit).
+        \item $d_2 = 0$ (smallest even digit).
+        \item $d_3 = 2$ (smallest unused digit with $1 + 0 + d_3 \equiv 0 \pmod{3}$).
+        \item $d_4 = 4$ (divisibility by $4$ requires $d_4 \in \{0, 4, 8\}$, and $0$ is used).
+        \item $d_5 = 5$ (divisibility by $5$ requires $d_5 \in \{0, 5\}$, and $0$ is used).
+        \item $d_6 = 6$ (must be even with $4 + 5 + d_6 \equiv 0 \pmod{3}$, forcing $d_6 \in \{0, 6\}$, and $0$ is used).
+    \end{itemize}
+    Since every digit attains its minimum possible value, the smallest such number is $\mathbf{102456}$.
+    \[\Rightarrow \bf{\underline{letter: V}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+Determine the largest well-sorted seven-digit number that consists of 7 different digits.
+
+\begin{solution}
+    Let the number be $\overline{d_1 d_2 d_3 d_4 d_5 d_6 d_7}$. Start with the largest possible prefix $d_1 = 9$ and $d_2 = 8$ (even). Divisibility by $3$ requires $d_3 \in \{7, 4, 1\}$. We test these in descending order, noting that $4 \mid \overline{d_3 d_4}$, $d_5 \in \{0, 5\}$, and $d_6$ is even with $d_4 + d_5 + d_6 \equiv 0 \pmod{3}$:
+    \begin{itemize}
+        \item \textbf{$d_3 = 7$:} $d_4 \in \{6, 2\}$.
+        \begin{itemize}
+            \item $d_4 = 6$: $d_5 = 5 \implies d_6 = 4$, and $9876540 \equiv 2 \pmod{7}$ requires $d_7 = 5$ (used). $d_5 = 0 \implies d_6 \in \{0, 6\}$ (both used).
+            \item $d_4 = 2$: $d_5 = 5 \implies d_6 \in \{2, 8\}$ (both used). $d_5 = 0 \implies d_6 = 4$, and $9872040 \equiv 3 \pmod{7}$ requires $d_7 = 4$ (used).
+        \end{itemize}
+        \item \textbf{$d_3 = 4$:} $d_4 \in \{8, 4, 0\}$ forces $d_4 = 0$, then $d_5 = 5$, which forces $d_6 = 4$ (used).
+        \item \textbf{$d_3 = 1$:} $d_4 \in \{6, 2\}$.
+        \begin{itemize}
+            \item $d_4 = 6$: $d_5 = 5 \implies d_6 = 4$, and $9816540 \equiv 6 \pmod{7}$ requires $d_7 \in \{1, 8\}$ (both used). $d_5 = 0 \implies d_6 \in \{0, 6\}$ (both used).
+            \item $d_4 = 2$: $d_5 = 5 \implies d_6 \in \{2, 8\}$ (both used). $d_5 = 0 \implies d_6 = 4$, and $9812040 \equiv 0 \pmod{7}$ gives $d_7 \in \{0, 7\}$, so $d_7 = 7$ works.
+        \end{itemize}
+    \end{itemize}
+    Having ruled out all larger prefixes, the largest such number is $\mathbf{9812047}$.
+    \[\Rightarrow \bf{\underline{letter: E}}\]
+\end{solution}
+
+
+\section{Day 21}
+
+We select all positive whole numbers that are divisible by 21 and whose digit reversals are also divisible by 21.
+
+The first number in our list is 168, since 168 = 8 x 21 and 861 = 41 x 21.
+
+\subsection{Challenger}
+
+Determine the sixth number in our list.
+
+\begin{solution}
+Since $21 = 3 \times 7$ with $\gcd(3, 7) = 1$, a positive integer $N$ is divisible by $21$ if and only if $3 \mid N$ and $7 \mid N$. Reversing the digits of $N$ preserves its digit sum, so $3 \mid N$ automatically implies $3 \mid \operatorname{rev}(N)$. It therefore suffices to find numbers satisfying $3 \mid N$, $7 \mid N$, and $7 \mid \operatorname{rev}(N)$.
+
+Because $168$ is given as the first number in the list, we begin by finding all three-digit solutions $N = \overline{abc}$ ($1 \le a \le 9$, $0 \le b, c \le 9$). Reducing modulo $7$ using $100 \equiv 2 \pmod{7}$ and $10 \equiv 3 \pmod{7}$ gives
+\begin{align*}
+    2a + 3b + c &\equiv 0 \pmod{7}, \\
+    2c + 3b + a &\equiv 0 \pmod{7}.
+\end{align*}
+Subtracting the second congruence from the first yields $a - c \equiv 0 \pmod{7}$, so $a \equiv c \pmod{7}$. Substituting $c \equiv a \pmod{7}$ back into the first congruence gives $3(a + b) \equiv 0 \pmod{7}$, and hence $a + b \equiv 0 \pmod{7}$. Since $1 \le a + b \le 18$, we must have $a + b \in \{7, 14\}$, alongside the divisibility condition $3 \mid (a + b + c)$.
+
+We examine the three cases for $a \equiv c \pmod{7}$:
+\begin{itemize}
+    \item Case 1: $a = c$.
+    If $a + b = 7$, then $1 \le a \le 7$ and $a + b + c = 7 + a \equiv 0 \pmod{3}$, so $a \in \{2, 5\}$, giving $252$ and $525$.
+    If $a + b = 14$, then $5 \le a \le 9$ and $a + b + c = 14 + a \equiv 0 \pmod{3}$, so $a = 7$, giving $777$.
+
+    \item Case 2: $c = a + 7$.
+    Here $(a, c) \in \{(1, 8), (2, 9)\}$, forcing $a + b = 7$. Then $a + b + c = 7 + c \equiv 0 \pmod{3}$ requires $c = 8$, which yields $b = 6$ and the number $168$.
+
+    \item Case 3: $c = a - 7$.
+    Here $(a, c) \in \{(7, 0), (8, 1), (9, 2)\}$.
+    For $(7, 0)$, $b \in \{0, 7\}$ gives digit sums $7$ and $14$ (neither divisible by $3$).
+    For $(8, 1)$ and $(9, 2)$, we must have $a + b = 14$, so $a + b + c = 14 + c \equiv 0 \pmod{3}$, which leaves only $c = 1$, yielding $b = 6$ and the number $861$.
+\end{itemize}
+
+Thus, the first five numbers in our list are all five three-digit solutions:
+\[
+    168,\quad 252,\quad 525,\quad 777,\quad 861.
+\]
+The sixth number must therefore be the smallest four-digit solution. The smallest four-digit multiple of $21$ is
+\[
+    \left\lceil \frac{1000}{21} \right\rceil \times 21 = 48 \times 21 = 1008.
+\]
+Its digit reversal is $8001 = 381 \times 21$, which is also divisible by $21$. Hence, the sixth number in our list is \textbf{1008}.
+    \[\Rightarrow \bf{\underline{letter: E}}\]
+\end{solution}
+
+
+\section{Day 22}
+
+A circle has an area of 360.
+
+Inside the circle, there are four smaller circles. Of these four, the two largest circles touch each other exactly in the center at point M.
+
+\subsection{Challenger}
+
+What is the area of the region inside the circle that is not covered by the four smaller circles?
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{22-1.png}
+    \caption{Day 22 -- Challenger}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+Let $a$ and $b$ be the radii of the larger and smaller internal circles, respectively. Since the outer circle has radius $2a$,
+\[
+    4\pi a^2 = 360 \implies \pi a^2 = 90.
+\]
+Consider the right triangle formed by $M$ and the centers of the left larger and top smaller circles. Its legs have lengths $a$ and $2a - b$, and its hypotenuse has length $a + b$. By the Pythagorean theorem,
+\[
+    a^2 + (2a - b)^2 = (a + b)^2 \implies 4a^2 = 6ab \implies b = \frac{2}{3}a.
+\]
+Subtracting the areas of the four internal circles from the outer circle gives the uncovered area:
+\[
+    360 - 2\pi a^2 - 2\pi b^2
+    = 360 - 2\pi a^2 \left(1 + \frac{4}{9}\right)
+    = 360 - \frac{26}{9}\pi a^2
+    = 360 - 260
+    = 100.
+\]
+    \[\Rightarrow \bf{\underline{letter: O}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+Four more circles have been added. What is the area of the uncovered region now?
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{22-2.png}
+    \caption{Day 22 -- Mastermind}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{solution}
+Let $c$ be the radius of each of the four newly added circles. Complete the right triangle from the Challenger solution into a rectangle, and let $P$ be the vertex opposite $M$. A circle centered at $P$ with radius $c = a - b$ satisfies all three tangency conditions simultaneously:
+\begin{itemize}
+    \item its distance to the larger circle's center is $2a - b = a + c$,
+    \item its distance to the medium circle's center is $a = b + c$, and
+    \item its distance to $M$ equals the rectangle's diagonal, $a + b = 2a - c$.
+\end{itemize}
+Thus $c = a - b = \frac{a}{3}$, and the remaining uncovered area is
+\[
+    100 - 4\pi c^2 = 100 - \frac{4}{9}\pi a^2 = 100 - 40 = 60.
+\]
+    \[\Rightarrow \bf{\underline{letter: N}}\]
+\end{solution}
+
+
+\section{Day 23}
+
+A brave princess enters a castle and says to the king: “I want to marry your beautiful son.” The king leads the princess to the Monty Hall that has 5 doors. Behind one of these doors is the prince. Behind the other doors are hungry tigers. The princess knows the procedure. The king asks her to choose a door. When she has chosen a door, the king opens one of the other doors. Always a door with a tiger (that fortunately cannot come out). Then the king asks the princess whether she would like to switch to another door. Whether or not she changes her choice, the king will open a second door, again with a tiger behind it, but never the door the princess initially chose. The princess is asked again whether she would like to switch to another door. And then the princess is ordered to enter the door she has chosen.
+
+\subsection{Challenger}
+
+Given the princess is very smart, what is her chance of marrying the prince?
+
+Give a percentage between 0 and 100, rounded to the nearest whole number.
+
+\begin{solution}
+    We analyze the optimal strategy across the two decision stages:
+
+    \begin{itemize}
+        \item \textbf{Step 1:} The princess's initial door hides the prince with probability $\frac{1}{5}$, while the remaining four doors contain him with combined probability $\frac{4}{5}$. After the king opens one of those four doors to reveal a tiger, the $\frac{4}{5}$ probability is split equally among the three remaining unopened doors, giving each a probability of $\frac{4}{5} \times \frac{1}{3} = \frac{4}{15}$. The princess switches to one of these doors.
+        \item \textbf{Step 2:} Her newly chosen door hides the prince with probability $\frac{4}{15}$, her initial door retains probability $\frac{1}{5} = \frac{3}{15}$, and the two untouched doors hold the remaining probability of $\frac{8}{15}$. Because the king cannot open her initial door or her currently selected door, he must open a tiger door from the two untouched doors. The entire $\frac{8}{15}$ probability then concentrates on the single remaining untouched door. Since $\frac{8}{15} > \frac{4}{15} > \frac{3}{15}$, she switches a second time.
+    \end{itemize}
+
+    Had she stayed with her initial door in Step 1, the king's second reveal would leave two symmetric non-initial doors, each with probability $\frac{4}{5} \times \frac{1}{2} = \frac{2}{5} < \frac{8}{15}$. Thus, switching twice is strictly optimal, and the probability of the princess marrying the prince is $\frac{8}{15} \approx 53\%$.
+    \[\Rightarrow \bf{\underline{letter: N}}\]
+\end{solution}
+
+
+\section{Day 24}
+
+\subsection{Challenger}
+
+How many of the whole numbers from 1 to 1.000.000 are not divisible by 10, while the sum of its digits is divisible by 10?
+
+\begin{solution}
+The number $1{,}000{,}000$ does not qualify (it is divisible by $10$ and has digit sum $1$). Represent each integer in $[0, 999{,}999]$ as a $6$-digit string $d_1 d_2 d_3 d_4 d_5 d_6 \in \{0,\dots,9\}^6$, allowing leading zeros.
+
+\begin{itemize}
+    \item Since $10 \nmid n$, we must have $d_6 \in \{1,\dots,9\}$ ($9$ choices). This also automatically excludes $000000 = 0$.
+    \item Choose $d_1, d_2, d_3, d_4 \in \{0,\dots,9\}$ freely ($10^4$ choices).
+    \item The remaining digit $d_5 \in \{0,\dots,9\}$ is uniquely determined by
+    \[
+        d_5 \equiv -(d_1 + d_2 + d_3 + d_4 + d_6) \pmod{10}
+    \]
+    ($1$ choice).
+\end{itemize}
+
+Thus, there are $9 \times 10^4 \times 1 = \mathbf{90{,}000}$ such numbers.
+    \[\Rightarrow \bf{\underline{letter: H}}\]
+\end{solution}
+
+\subsection{Mastermind}
+
+How many of the whole numbers from 1 to 1.000.000 are not divisible by 11, while the sum of its digits is divisible by 11?
+
+\begin{solution}
+Since $1{,}000{,}000$ has digit sum $1$, consider $6$-digit strings $d_1 d_2 d_3 d_4 d_5 d_6 \in \{0,\dots,9\}^6$ representing $[0, 999{,}999]$.
+
+First, let $c_m$ be the number of $m$-digit strings in $\{0,\dots,9\}^m$ with digit sum divisible by $11$. Temporarily allow an eleventh digit $X = 10$ so that digits come from $\{0,\dots,9,X\}$, restoring full symmetry modulo $11$. Let $U_m$ be the set of all strings in $\{0,\dots,9,X\}^m$ whose digit sum is divisible by $11$, and let $A_i \subseteq U_m$ be the subset of strings having $X$ in position $i$. We want the number of valid strings containing no $X$'s, which by inclusion--exclusion is:
+\[
+    c_m = \left| U_m \setminus \bigcup_{i=1}^m A_i \right|
+        = \sum_{k=0}^{m} (-1)^k \sum_{|S|=k} \left| \bigcap_{i \in S} A_i \right|.
+\]
+
+To compute $\left| \bigcap_{i \in S} A_i \right|$ for a fixed subset $S \subseteq \{1,\dots,m\}$ of size $k$, we lock those $k$ positions to $X$ while leaving the remaining $m - k$ positions unrestricted in $\{0,\dots,9,X\}$ (which may include additional $X$'s):
+\begin{itemize}
+    \item For $0 \le k \le m - 1$, pick $m - k - 1$ of the remaining positions freely in $\{0,\dots,9,X\}$ ($11^{m-k-1}$ ways). Because the full set of $11$ residues modulo $11$ is available, the last remaining position is uniquely determined modulo $11$, giving $\left| \bigcap_{i \in S} A_i \right| = 11^{m-k-1}$.
+    \item For $k = m$, all digits are $X = 10$, giving digit sum $10m \equiv -m \pmod{11}$, which is not divisible by $11$ whenever $11 \nmid m$; hence $\left| \bigcap_{i=1}^m A_i \right| = 0$.
+\end{itemize}
+
+Since $\left| \bigcap_{i \in S} A_i \right|$ depends only on $k = |S|$, summing over all $\binom{m}{k}$ subsets of size $k$ and applying the binomial theorem yields, for any $m$ with $11 \nmid m$:
+\[
+    c_m = \sum_{k=0}^{m-1} (-1)^k \binom{m}{k} 11^{m-k-1}
+        = \frac{(11 - 1)^m - (-1)^m}{11}
+        = \frac{10^m + (-1)^{m+1}}{11}.
+\]
+
+In particular, the total number of strings in $[0, 999{,}999]$ with digit sum divisible by $11$ is:
+\[
+    c_6 = \frac{10^6 - 1}{11} = 90{,}909.
+\]
+
+Next, subtract the strings that are also divisible by $11$. Let $n = \sum_{j=1}^{6} d_j 10^{6-j}$ be the integer represented by $d_1 d_2 d_3 d_4 d_5 d_6$, and group the digits by the parity of their positions:
+\[
+    O = d_1 + d_3 + d_5 \qquad \text{and} \qquad E = d_2 + d_4 + d_6.
+\]
+The digit sum of $n$ is $E + O$. Since $10 \equiv -1 \pmod{11}$, the value of $n$ satisfies:
+\[
+    n = \sum_{j=1}^{6} d_j 10^{6-j} \equiv \sum_{j=1}^{6} (-1)^{6-j} d_j = E - O \pmod{11}.
+\]
+Thus, both the digit sum and the value of $n$ are divisible by $11$ if and only if:
+\[
+    E + O \equiv 0 \pmod{11} \qquad \text{and} \qquad E - O \equiv 0 \pmod{11}.
+\]
+Adding and subtracting these two congruences yields $2E \equiv 0 \pmod{11}$ and $2O \equiv 0 \pmod{11}$. Because $\gcd(2, 11) = 1$, this implies $E \equiv 0 \pmod{11}$ and $O \equiv 0 \pmod{11}$; conversely, $E \equiv O \equiv 0 \pmod{11}$ clearly implies both $E + O \equiv 0 \pmod{11}$ and $E - O \equiv 0 \pmod{11}$.
+
+Hence, a string in $\{0,\dots,9\}^6$ satisfies both divisibility conditions if and only if each of the disjoint triples $(d_1, d_3, d_5)$ and $(d_2, d_4, d_6)$ is a $3$-digit string in $\{0,\dots,9\}^3$ whose digit sum is divisible by $11$. Applying our formula for $c_m$ with $m = 3$ (since $11 \nmid 3$), each triple has:
+\[
+    c_3 = \frac{10^3 + (-1)^{3+1}}{11} = \frac{1{,}001}{11} = 91
+\]
+valid choices. Because the two triples are chosen independently, the number of strings in $[0, 999{,}999]$ with both their digit sum and value divisible by $11$ is:
+\[
+    c_3^2 = 91^2 = 8{,}281.
+\]
+
+Finally, note that the string $000000 = 0$ has both digit sum $0$ and value $0$, so it is counted once in $c_6$ and once in $c_3^2$, and therefore cancels out upon subtraction. Since $1{,}000{,}000$ does not qualify either, the number of whole numbers from $1$ to $1{,}000{,}000$ that are not divisible by $11$ while their digit sum is divisible by $11$ is:
+\[
+    c_6 - c_3^2 = 90{,}909 - 8{,}281 = \mathbf{82{,}628}.
+\]
+    \[\Rightarrow \bf{\underline{letter: T}}\]
+\end{solution}
+
+
+\end{document}
